@@ -2,7 +2,7 @@
 // It reads rules as plain data (from rules.yaml) and checks them against a case's signals.
 // It never runs text as code (no eval). Each condition is one comparison.
 
-import { parse } from 'yaml';
+import { parse, parseDocument } from 'yaml';
 import type { RiskBand } from '../types.ts';
 import { SIGNAL_NAMES, type SignalValue } from './signalNames.ts';
 
@@ -176,4 +176,14 @@ export function parseRulesYaml(text: string): { config?: RulesConfig; errors: st
     suggested_action: r.suggested_action ?? '',
   }));
   return { config: cfg, errors: [] };
+}
+
+// Switches one rule on or off inside the YAML text, keeping comments and layout as they are.
+export function setRuleEnabled(yamlText: string, ruleId: string, enabled: boolean): string {
+  const doc = parseDocument(yamlText);
+  const rules = (doc.toJS() as Partial<RulesConfig>).rules ?? [];
+  const index = rules.findIndex((rule) => rule.id === ruleId);
+  if (index < 0) return yamlText;
+  doc.setIn(['rules', index, 'enabled'], enabled);
+  return doc.toString();
 }
