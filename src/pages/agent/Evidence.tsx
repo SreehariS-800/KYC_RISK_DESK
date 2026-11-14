@@ -133,8 +133,6 @@ export function Snapshot({ page }: { page: PageSnapshot }) {
           <iframe
             src={src}
             title={`Snapshot of ${page.title}`}
-            loading="lazy"
-            sandbox=""
             tabIndex={-1}
             aria-hidden
             className="pointer-events-none absolute left-0 top-0 h-[575px] w-[950px] origin-top-left scale-[0.4] border-0"
