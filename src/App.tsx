@@ -6,6 +6,8 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-ro
 import { resetDemo, useStore } from './storage/store.ts';
 import { Button } from './ui/kit.tsx';
 import { Landing } from './pages/Landing.tsx';
+import { Queue } from './pages/agent/Queue.tsx';
+import { CasePage } from './pages/agent/CasePage.tsx';
 import { ApplyForm } from './pages/merchant/ApplyForm.tsx';
 import { MerchantDashboard, MerchantHome, Submitted } from './pages/merchant/MerchantPages.tsx';
 
@@ -99,7 +101,8 @@ export function App() {
             <Route path="/merchant/apply/:id" element={<ApplyForm />} />
             <Route path="/merchant/submitted/:id" element={<Submitted />} />
             <Route path="/merchant/case/:id" element={<MerchantDashboard />} />
-            <Route path="/agent/*" element={<Soon name="The agent desk" />} />
+            <Route path="/agent" element={<Queue />} />
+            <Route path="/agent/case/:id" element={<CasePage />} />
             <Route path="/risk/*" element={<Soon name="The risk dashboard" />} />
             <Route path="*" element={<Soon name="This page" />} />
           </Routes>

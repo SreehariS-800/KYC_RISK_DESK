@@ -2,7 +2,7 @@
 // Each one takes a case and returns a NEW case. The old one is never changed.
 // Each one also writes a line in the activity log.
 
-import type { Actor, Application, Case, CustomRequest, DocRef, ItemState, ItemStatus } from '../types.ts';
+import type { Actor, Application, Capture, Case, CustomRequest, DocRef, ItemState, ItemStatus } from '../types.ts';
 import { emptyApplication } from './application.ts';
 import { actionRequiredEmail, activatedEmail, rejectedEmail, submittedEmail } from './emails.ts';
 import { ITEM_STATUS_LABEL, listItems } from './items.ts';
@@ -126,6 +126,14 @@ export function setMcc(c: Case, mcc: string, npciMcc: string, now: string): Case
   next.mcc = mcc;
   next.npciMcc = npciMcc;
   log(next, now, 'agent', `MCC set to ${mcc || 'none'}, NPCI MCC set to ${npciMcc || 'none'}`);
+  return next;
+}
+
+// Agent presses "Capture again" on the website. The new snapshot replaces the old one.
+export function recordCapture(c: Case, capture: Capture, now: string): Case {
+  const next = copy(c);
+  next.app.capture = capture;
+  log(next, now, 'agent', `Website captured again: ${capture.note}`);
   return next;
 }
 
