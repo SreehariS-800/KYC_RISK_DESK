@@ -1,7 +1,7 @@
 // The merchant application form: six steps, a "Fill with sample data" bar on each,
 // and a "fix" mode used when the agent has rejected something.
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { FRESH_PERSONAS, PRODUCTS, findMcc, rejectReasonLabel } from '../../config/index.ts';
 import type { Application } from '../../types.ts';
@@ -117,9 +117,14 @@ export function ApplyForm() {
   const fixStep = Number(params.get('fix')) || 0; // set when the merchant is fixing a rejected item
   const [step, setStep] = useState(fixStep || c?.formStep || 1);
   const [showProblems, setShowProblems] = useState(false);
+  const justSubmitted = useRef(false);
 
   if (!c) return <Navigate to="/merchant" replace />;
-  if (!fixStep && c.status !== 'draft') return <Navigate to={`/merchant/case/${c.id}`} replace />;
+  // A submitted application has no form any more: show the "submitted" screen right
+  // after pressing Submit, and the dashboard on any later visit.
+  if (!fixStep && c.status !== 'draft') {
+    return <Navigate to={justSubmitted.current ? `/merchant/submitted/${c.id}` : `/merchant/case/${c.id}`} replace />;
+  }
   const caseId = c.id;
   const app = c.app;
 
@@ -247,8 +252,7 @@ export function ApplyForm() {
               size="lg"
               onClick={() => {
                 if (problems.length > 0) return setShowProblems(true);
-                // Move to the "submitted" screen first, then change the status.
-                navigate(`/merchant/submitted/${caseId}`);
+                justSubmitted.current = true;
                 updateCase(caseId, (old) => submitApplication(old, now()));
               }}
             >

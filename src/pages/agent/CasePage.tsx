@@ -124,9 +124,22 @@ function ItemRow({ c, def }: { c: Case; def: ItemDef }) {
 function ItemList({ c, tab, title }: { c: Case; tab: ItemTab; title: string }) {
   const defs = listItems(c).filter((def) => def.tab === tab);
   if (defs.length === 0) return null;
+  // A shortcut for the demo: approve everything on this tab that is waiting as Submitted.
+  const waiting = defs.filter((def) => c.items[def.key]?.status === 'submitted' && !(def.key === 'mcc' && (!c.mcc || !c.npciMcc)));
   return (
     <section className="rounded-lg border border-line bg-sheet">
-      <header className="border-b border-line px-4 py-2.5"><h2 className="text-[15px] font-bold">{title}</h2></header>
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+        <h2 className="text-[15px] font-bold">{title}</h2>
+        {!isLocked(c) && waiting.length > 1 && (
+          <Button
+            variant="ok"
+            size="sm"
+            onClick={() => updateCase(c.id, (old) => waiting.reduce((acc, def) => decideItem(acc, def.key, { status: 'approved' }, now()), old))}
+          >
+            Approve all {waiting.length} submitted items
+          </Button>
+        )}
+      </header>
       {defs.map((def) => <ItemRow key={def.key} c={c} def={def} />)}
     </section>
   );
