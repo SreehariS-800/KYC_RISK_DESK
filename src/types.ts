@@ -98,6 +98,7 @@ export interface PageSnapshot {
   openUrl: string; // where the bundled page really lives, so it can be opened
   kind: PageKind | 'home' | 'other';
   title: string;
+  heading: string; // the main heading of the page
   headings: string[]; // section headings on the page
   excerpt: string;
   text: string;

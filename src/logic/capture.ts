@@ -32,17 +32,14 @@ const PAGE_WORDS: [PageKind, string[]][] = [
   ['products', ['product', 'shop', 'catalogue', 'catalog', 'services', 'collection', 'menu', 'store']],
 ];
 
-// Decides the kind of a page from its address, its title, its main heading
+// Decides the kind of a page from its address, its main heading
 // and the text of the links that point to it.
-export function classifyPage(page: { path: string; title: string; heading: string; linkTexts: string[] }): PageKind | 'other' {
-  // The address and the link text say what a page is for; the title often repeats the site name.
-  const strong = `${page.path} ${page.linkTexts.join(' ')} ${page.heading}`.toLowerCase();
+// The page title is not used: it usually repeats the shop's name, and a shop
+// called "Tea Shop" would make every page look like the products page.
+export function classifyPage(page: { path: string; heading: string; linkTexts: string[] }): PageKind | 'other' {
+  const clues = `${page.path} ${page.linkTexts.join(' ')} ${page.heading}`.toLowerCase();
   for (const [kind, words] of PAGE_WORDS) {
-    if (words.some((word) => strong.includes(word))) return kind;
-  }
-  const weak = page.title.toLowerCase();
-  for (const [kind, words] of PAGE_WORDS) {
-    if (words.some((word) => weak.includes(word))) return kind;
+    if (words.some((word) => clues.includes(word))) return kind;
   }
   return 'other';
 }
@@ -124,6 +121,7 @@ export const demoSiteProvider: CaptureProvider = {
         openUrl: folder + file,
         kind: isHome ? 'home' : 'other', // decided below, once all link texts are known
         title: parsed.title,
+        heading: parsed.heading,
         headings: parsed.headings,
         excerpt: parsed.text.slice(0, 260),
         text: parsed.text.slice(0, 4000),
@@ -137,7 +135,7 @@ export const demoSiteProvider: CaptureProvider = {
     for (const page of pages) {
       if (page.kind === 'home') continue;
       const file = page.openUrl.slice(folder.length);
-      page.kind = classifyPage({ path: file, title: page.title, heading: page.headings[0] ?? '', linkTexts: linkTexts.get(file) ?? [] });
+      page.kind = classifyPage({ path: file, heading: page.heading, linkTexts: linkTexts.get(file) ?? [] });
     }
     return { status: 'captured', note: `Captured ${pages.length} page(s) from the bundled demo site`, pages, capturedAt: now };
   },

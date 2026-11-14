@@ -1,0 +1,81 @@
+# KYC Desk (demo)
+
+A working model of the merchant onboarding (KYC) desk a small payment aggregator in India would run. One person plays both sides in one browser: apply as a merchant, review the application as the onboarding agent, activate products, and see the merchant's approved screen.
+
+**Everything is synthetic.** No real people, businesses, PAN, Aadhaar, GSTIN, bank accounts or websites. There is no server: all data stays in the viewer's browser.
+
+## What you can do in it
+
+1. **Apply.** Fill the six-step merchant form. Every step has a "Fill with sample data" button.
+2. **Review.** Cross to the agent desk. Each item (PAN, Aadhaar OTP, documents, website pages, bank account) shows its evidence beside Approve, Not required and Reject.
+3. **Send back and resubmit.** Reject an item with a reason, cross to the merchant side, fix it, resubmit.
+4. **Assess risk.** See the score, the rules that fired, linked merchants and website checks. Edit the rules live.
+5. **Activate.** Pass the activation checklist, switch on products, and see the merchant's approved screen and email.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) (version 20 or newer). Then, in this folder:
+
+```bash
+npm install
+```
+
+Downloads the libraries the app is built with into a `node_modules` folder. Needed once.
+
+```bash
+npm run dev
+```
+
+Starts the app and prints a local address (usually http://localhost:5173). Open it in a browser. Press Ctrl+C in the terminal to stop.
+
+```bash
+npm test
+```
+
+Runs the automated tests for the validators, signals, rules engine, activation gate and case flow.
+
+## Build it for hosting
+
+```bash
+npm run build
+```
+
+Checks the code and writes the finished site into a `dist` folder: plain HTML, CSS and JavaScript files, under 1 MB.
+
+```bash
+npm run preview
+```
+
+Serves the `dist` folder locally so you can check the built version before uploading it.
+
+## Host it for free
+
+The `dist` folder is a static site. It needs no server-side code, no database and no keys, and it works from any folder on any host, so any free static host will do. Two common ways:
+
+- **Drag and drop.** Hosts such as Netlify and Cloudflare Pages let you drop the `dist` folder onto a page in your browser and give you a link.
+- **GitHub Pages.** Push this repository to GitHub, then publish the contents of `dist` (for example with the `gh-pages` branch, or a GitHub Actions workflow that runs `npm ci && npm run build` and uploads `dist`).
+
+Page addresses use a `#` (for example `/#/agent`), so no special redirect settings are needed.
+
+## Change things without touching code
+
+Everything you are likely to edit is a data file in `src/config/`:
+
+| File | What it holds |
+|---|---|
+| `rules.yaml` | Risk rules, score bands, restricted keywords. Five PLACEHOLDER rules ship with the demo. |
+| `mcc.json` | Category codes and their risk tier (every tier is a placeholder). |
+| `products.yaml` | Products, their eligibility rules and the fee rate. |
+| `reject-reasons.json` | The reasons an agent can pick when rejecting. |
+| `test-identities.json` | Every test PAN, Aadhaar, GSTIN, registry record and bank account. |
+| `personas.json` | The sample merchants. |
+
+The demo websites and sample documents are drawn by `scripts/`. After editing them run `npm run make-assets`.
+
+## More reading
+
+- [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): where each piece of logic lives.
+- [docs/TEST_DATA.md](docs/TEST_DATA.md): every test value and what it returns.
+- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): a 90-second walkthrough for a screen recording.
+- [docs/DECISIONS.md](docs/DECISIONS.md): choices made where the build spec was silent.
+- [kyc-desk-build-spec.md](kyc-desk-build-spec.md): the original build spec.
