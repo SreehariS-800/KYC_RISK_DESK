@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="Georgia, serif">
+  <rect width="600" height="800" fill="#ffffff"/>
+  <rect x="24" y="24" width="552" height="752" fill="none" stroke="#14213d" stroke-width="2"/>
+  <rect x="34" y="34" width="532" height="732" fill="none" stroke="#14213d" stroke-width="0.75"/>
+  <text x="300" y="110" font-size="15" text-anchor="middle" fill="#4d5a75">Republic of Demopur (a made-up place)</text>
+  <text x="300" y="160" font-size="27" text-anchor="middle" font-weight="bold" fill="#14213d">Articles of Association</text>
+  <line x1="60" y1="190" x2="540" y2="190" stroke="#14213d" stroke-width="1"/>
+  <text x="60" y="250" font-size="22" fill="#14213d">1. Interpretation</text>
+  <text x="60" y="294" font-size="22" fill="#14213d">2. Share capital</text>
+  <text x="60" y="338" font-size="22" fill="#14213d">3. Transfer of shares</text>
+  <text x="60" y="382" font-size="22" fill="#14213d">4. General meetings</text>
+  <text x="60" y="426" font-size="22" fill="#14213d">5. Directors</text>
+  <text x="60" y="470" font-size="22" fill="#14213d">6. Accounts and audit</text>
+  <line x1="60" y1="640" x2="250" y2="640" stroke="#14213d" stroke-width="1"/>
+  <text x="60" y="665" font-size="15" fill="#4d5a75">Authorised signature</text>
+  <circle cx="460" cy="640" r="52" fill="none" stroke="#5b2a86" stroke-width="3"/>
+  <text x="460" y="636" font-size="13" text-anchor="middle" fill="#5b2a86" font-family="Arial, sans-serif" font-weight="bold">DEMO SEAL</text>
+  <text x="460" y="654" font-size="11" text-anchor="middle" fill="#5b2a86" font-family="Arial, sans-serif">not a real office</text>
+  <text x="300" y="440" font-size="120" text-anchor="middle" fill="#b3261e" fill-opacity="0.16" font-family="Arial, sans-serif" font-weight="bold" transform="rotate(-32 300 400)">SAMPLE</text>
+  <text x="300" y="745" font-size="13" text-anchor="middle" fill="#b3261e" font-family="Arial, sans-serif">SAMPLE DOCUMENT. Synthetic. Not issued by any authority.</text>
+</svg>

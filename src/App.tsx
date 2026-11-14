@@ -6,6 +6,8 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-ro
 import { resetDemo, useStore } from './storage/store.ts';
 import { Button } from './ui/kit.tsx';
 import { Landing } from './pages/Landing.tsx';
+import { ApplyForm } from './pages/merchant/ApplyForm.tsx';
+import { MerchantDashboard, MerchantHome, Submitted } from './pages/merchant/MerchantPages.tsx';
 
 export const BANNER_TEXT =
   'Demo. Synthetic data only. Do not enter real PAN, Aadhaar or bank details. Nothing leaves your browser.';
@@ -93,7 +95,10 @@ export function App() {
         ) : (
           <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="/merchant/*" element={<Soon name="The merchant side" />} />
+            <Route path="/merchant" element={<MerchantHome />} />
+            <Route path="/merchant/apply/:id" element={<ApplyForm />} />
+            <Route path="/merchant/submitted/:id" element={<Submitted />} />
+            <Route path="/merchant/case/:id" element={<MerchantDashboard />} />
             <Route path="/agent/*" element={<Soon name="The agent desk" />} />
             <Route path="/risk/*" element={<Soon name="The risk dashboard" />} />
             <Route path="*" element={<Soon name="This page" />} />
