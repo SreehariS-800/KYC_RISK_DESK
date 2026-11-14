@@ -1,0 +1,15 @@
+[
+  { "code": "NAME_MISMATCH", "label": "Name does not match the document or check result" },
+  { "code": "DOC_UNCLEAR", "label": "Document is unclear or cut off" },
+  { "code": "DOC_WRONG", "label": "Wrong document uploaded" },
+  { "code": "DOC_INCOMPLETE", "label": "Document is incomplete or pages are missing" },
+  { "code": "CHECK_FAILED", "label": "Verification check did not pass" },
+  { "code": "ID_TYPE_MISMATCH", "label": "ID does not fit the entity type" },
+  { "code": "PAGE_MISSING", "label": "Page is missing from the website" },
+  { "code": "PAGE_INCOMPLETE", "label": "Page exists but lacks required details" },
+  { "code": "WEBSITE_UNREACHABLE", "label": "Website or app could not be opened" },
+  { "code": "BUSINESS_UNCLEAR", "label": "Business model is not clear" },
+  { "code": "ADDRESS_MISMATCH", "label": "Address does not match the documents" },
+  { "code": "BANK_MISMATCH", "label": "Bank account name does not match the legal name" },
+  { "code": "OTHER", "label": "Other (see note)" }
+]

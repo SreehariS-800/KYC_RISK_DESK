@@ -1,0 +1,86 @@
+# Risk rules for the KYC Desk demo.
+#
+# Every rule below is a PLACEHOLDER. Replace them with your own.
+# You can also edit this file live on the "Rules" page inside the app.
+#
+# How a rule works:
+#   when:   a list of conditions under "all" (every one must be true)
+#           or "any" (at least one must be true).
+#   signal: one of the signal names listed in docs/HOW_IT_WORKS.md.
+#   op:     one of  <  <=  >  >=  ==  !=  in  not_in
+#   points: added to the case score when the rule fires.
+#   hard_stop: true means activation is blocked while the rule fires.
+
+bands:
+  medium: 30   # score 30 to 59
+  high: 60     # score 60 and above; below 30 is low
+
+# PLACEHOLDER list. Words searched for on the merchant's website.
+restricted_keywords:
+  - miracle cure
+  - guaranteed returns
+  - replica
+  - no prescription needed
+
+rules:
+  - id: R001
+    name: PLACEHOLDER bank name mismatch
+    category: bank
+    enabled: true
+    when:
+      all:
+        - { signal: bank_name_match, op: "<", value: 70 }
+    points: 25
+    hard_stop: false
+    flag: "Name at bank does not match the legal name"
+    suggested_action: "Ask for a bank letter or cancelled cheque"
+
+  - id: R002
+    name: PLACEHOLDER missing policy pages
+    category: website
+    enabled: true
+    when:
+      all:
+        - { signal: app_only, op: "==", value: false }
+        - { signal: missing_policy_pages, op: ">=", value: 2 }
+    points: 20
+    hard_stop: false
+    flag: "Two or more policy pages are missing from the website"
+    suggested_action: "Ask the merchant to publish terms, privacy, refund and contact pages"
+
+  - id: R003
+    name: PLACEHOLDER restricted wording on website
+    category: website
+    enabled: true
+    when:
+      all:
+        - { signal: restricted_keyword_hits, op: ">", value: 0 }
+    points: 35
+    hard_stop: false
+    flag: "Website uses wording from the restricted keyword list"
+    suggested_action: "Review the product pages and confirm the business category"
+
+  - id: R004
+    name: PLACEHOLDER registry shows struck off
+    category: identity
+    enabled: true
+    when:
+      all:
+        - { signal: registry_status, op: "==", value: struck_off }
+    points: 60
+    hard_stop: true
+    flag: "Company or LLP is struck off in the registry"
+    suggested_action: "Do not activate. Reject the application"
+
+  - id: R005
+    name: PLACEHOLDER look-alike website sharing a contact
+    category: linked
+    enabled: true
+    when:
+      all:
+        - { signal: website_similarity_max, op: ">=", value: 80 }
+        - { signal: shared_contact_count, op: ">=", value: 1 }
+    points: 40
+    hard_stop: false
+    flag: "Website is nearly identical to another merchant that shares a phone or email"
+    suggested_action: "Check whether both merchants are the same person and why they applied twice"

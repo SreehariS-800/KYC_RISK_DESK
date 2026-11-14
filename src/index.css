@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+/* Colours and type for the whole app. Tailwind turns these into classes
+   such as bg-paper, text-ink, border-line. */
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f3f5f9; /* page background: cool office paper */
+  --color-sheet: #ffffff; /* panels */
+  --color-ink: #14213d; /* main text, agent desk bar */
+  --color-ink-soft: #4d5a75; /* secondary text */
+  --color-line: #d3d9e4; /* borders */
+  --color-stamp: #5b2a86; /* stamp-pad violet: main action colour */
+  --color-stamp-soft: #efe7f6;
+  --color-ok: #1b7446; /* approved */
+  --color-ok-soft: #e2f3e9;
+  --color-no: #b3261e; /* rejected */
+  --color-no-soft: #fbe9e7;
+  --color-wait: #94550a; /* waiting / needs action */
+  --color-wait-soft: #fcf1dc;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+h1, h2, h3 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* IDs such as PAN and GSTIN: evenly spaced digits so they are easy to compare. */
+.id-text {
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+/* The rubber stamp used for every status. */
+.stamp {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-1.5deg);
+}
+.stamp-lg {
+  font-size: 22px;
+  padding: 4px 16px;
+  border-width: 3px;
+  transform: rotate(-4deg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: 2px;
+}
+
+/* The stamp "lands" once when a decision is made. */
+@keyframes stamp-land {
+  from { transform: rotate(-1.5deg) scale(1.6); opacity: 0; }
+  to { transform: rotate(-1.5deg) scale(1); opacity: 1; }
+}
+.stamp-land {
+  animation: stamp-land 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-land { animation: none; }
+}

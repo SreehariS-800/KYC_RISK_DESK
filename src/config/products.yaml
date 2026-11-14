@@ -1,0 +1,67 @@
+# Products the PA can switch on for a merchant.
+#
+# Every eligibility rule below is a PLACEHOLDER. Edit freely.
+# "eligible_when" uses the same condition format as rules.yaml
+# (signal, op, value). An empty list means "always eligible".
+# "reason" is shown when the product is greyed out.
+# "requires_item" names a review item that must be Approved first.
+
+# Used on the Risk tab: estimated monthly fee income = volume x this rate.
+fee_rate_percent: 2
+
+products:
+  - id: upi
+    name: UPI
+    eligible_when:
+      all: []
+    reason: ""
+
+  - id: cards
+    name: Cards
+    eligible_when:
+      all:
+        - { signal: mcc_risk_tier, op: not_in, value: [restricted] }
+    reason: "PLACEHOLDER: cards are not offered to restricted categories"
+
+  - id: netbanking
+    name: Netbanking
+    eligible_when:
+      all: []
+    reason: ""
+
+  - id: wallets
+    name: Wallets
+    eligible_when:
+      all:
+        - { signal: mcc_risk_tier, op: in, value: [low, medium] }
+    reason: "PLACEHOLDER: wallets are offered to low and medium risk categories only"
+
+  - id: payment_links
+    name: Payment Links
+    eligible_when:
+      all: []
+    reason: ""
+
+  - id: subscriptions
+    name: Subscriptions
+    eligible_when:
+      all:
+        - { signal: entity_type, op: "!=", value: individual }
+    reason: "PLACEHOLDER: subscriptions are not offered to individuals"
+
+  - id: payouts
+    name: Payouts
+    eligible_when:
+      all:
+        - { signal: entity_type, op: in, value: [llp, company, partnership] }
+        - { signal: bank_verified, op: "==", value: true }
+    reason: "PLACEHOLDER: payouts need a registered entity with a verified bank account"
+
+  - id: international
+    name: International payments
+    requires_item: iec
+    eligible_when:
+      all:
+        - { signal: requested_international, op: "==", value: true }
+        - { signal: mcc_risk_tier, op: in, value: [low, medium] }
+    reason: "PLACEHOLDER: needs a request from the merchant, an approved IEC document and a low or medium risk category"

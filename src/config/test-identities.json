@@ -1,0 +1,98 @@
+{
+  "_note": "Every value the simulated checks know about. All invented. A value that is not in this file returns 'Not found in demo data'. See docs/TEST_DATA.md for a readable list.",
+  "otp": "123456",
+  "pan": [
+    { "value": "DEMPC0101A", "name": "MEERA CHAIWALA", "status": "valid" },
+    { "value": "DEMCC0102B", "name": "CLOUD NINE CUSHIONS PRIVATE LIMITED", "status": "valid" },
+    { "value": "DEMPT0102C", "name": "ARJUN TAKIYA", "status": "valid" },
+    { "value": "DEMPP0103D", "name": "PINTU PENCILWALA", "status": "valid" },
+    { "value": "DEMFJ0104E", "name": "JOLLY JALEBI EVENTS LLP", "status": "valid" },
+    { "value": "DEMPJ0104F", "name": "CHINTU JALEBI", "status": "valid" },
+    { "value": "DEMFH0105G", "name": "HOPSCOTCH TOYS AND CO", "status": "valid" },
+    { "value": "DEMPG0105H", "name": "ESHA GILLI", "status": "valid" },
+    { "value": "DEMPD0105J", "name": "FARHAN DANDA", "status": "valid" },
+    { "value": "DEMCM0111A", "name": "MOONBEAM KITES PRIVATE LIMITED", "status": "valid" },
+    { "value": "DEMPP0111B", "name": "GAGAN PATANGBAAZ", "status": "valid" },
+    { "value": "DEMPN0112C", "name": "TARA NIMBUPANI", "status": "valid" },
+    { "value": "DEMPD0113D", "name": "BOBBY DOODLEWALA", "status": "valid" },
+    { "value": "DEMFE0114E", "name": "EVERYTHING BAZAAR AND SONS", "status": "valid" },
+    { "value": "DEMPS0114F", "name": "INDU SABKUCH", "status": "valid" },
+    { "value": "DEMPS0114G", "name": "JATIN SABKUCH", "status": "valid" },
+    { "value": "DEMPW0115H", "name": "KAMAL SEEDHI", "status": "valid" },
+    { "value": "DEMCD0116K", "name": "DUSTY ATTIC ANTIQUES PRIVATE LIMITED", "status": "valid" },
+    { "value": "DEMPP0116L", "name": "LALIT PURANA", "status": "valid" },
+    { "value": "DEMPA0117M", "name": "NANDU AAMRAS", "status": "valid" },
+    { "value": "DEMPD0118N", "name": "OMI DHAARI", "status": "valid" },
+    { "value": "DEMPL0119P", "name": "PARI LAKEER", "status": "valid" },
+    { "value": "DEMFP0120Q", "name": "PAPER BOAT STATIONERS", "status": "valid" },
+    { "value": "DEMPK0120R", "name": "RAVI KAGAZ", "status": "valid" },
+    { "value": "DEMPK0120S", "name": "SONA KASHTI", "status": "valid" },
+    { "value": "DEMFQ0121T", "name": "QUIET THUNDER STUDIOS LLP", "status": "valid" },
+    { "value": "DEMPG0121U", "name": "UMA GARAJ", "status": "valid" },
+    { "value": "DEMPX9999X", "name": "INACTIVE TEST PERSON", "status": "inactive" }
+  ],
+  "aadhaar": [
+    { "value": "000011110101", "name": "Meera Chaiwala", "result": "verified" },
+    { "value": "000011110102", "name": "Arjun Takiya", "result": "verified" },
+    { "value": "000011110103", "name": "Pintu Pencilwala", "result": "verified" },
+    { "value": "000011110104", "name": "Chintu Jalebi", "result": "verified" },
+    { "value": "000011110105", "name": "Esha Gilli", "result": "verified" },
+    { "value": "000011110111", "name": "Gagan Patangbaaz", "result": "verified" },
+    { "value": "000011110112", "name": "Tara Nimbupani", "result": "verified" },
+    { "value": "000011110113", "name": "Bobby Doodlewala", "result": "verified" },
+    { "value": "000011110114", "name": "Indu Sabkuch", "result": "verified" },
+    { "value": "000011110115", "name": "Kamal Seedhi", "result": "verified" },
+    { "value": "000011110116", "name": "Lalit Purana", "result": "verified" },
+    { "value": "000011110117", "name": "Nandu Aamras", "result": "verified" },
+    { "value": "000011110118", "name": "Omi Dhaari", "result": "verified" },
+    { "value": "000011110119", "name": "Pari Lakeer", "result": "verified" },
+    { "value": "000011110120", "name": "Ravi Kagaz", "result": "verified" },
+    { "value": "000011110121", "name": "Uma Garaj", "result": "verified" },
+    { "value": "000099999999", "name": "", "result": "failed" }
+  ],
+  "gstin": [
+    { "value": "99DEMPC0101A1Z1", "legalName": "MEERA CHAIWALA", "tradeName": "TEAPOT TALES", "status": "Active", "registeredOn": "2022-04-11", "address": "12 Kettle Lane, Chai Nagar, Demopur 000101" },
+    { "value": "99DEMCC0102B1Z2", "legalName": "CLOUD NINE CUSHIONS PRIVATE LIMITED", "tradeName": "CLOUD NINE CUSHIONS", "status": "Active", "registeredOn": "2021-05-02", "address": "Unit 4, Featherbed Estate, Takiya Road, Demopur 000102" },
+    { "value": "99DEMCM0111A1Z1", "legalName": "MOONBEAM KITES PRIVATE LIMITED", "tradeName": "MOONBEAM KITES", "status": "Active", "registeredOn": "2018-08-20", "address": "5 Patang Terrace, Uttarayan Road, Demopur 000111" },
+    { "value": "99DEMPA0117M1Z7", "legalName": "NANDU AAMRAS", "tradeName": "MIRACLE MANGO WELLNESS", "status": "Active", "registeredOn": "2026-06-01", "address": "8 Aamras Arcade, Kesar Chowk, Demopur 000117" },
+    { "value": "99DEMFQ0121T1Z1", "legalName": "QUIET THUNDER STUDIOS LLP", "tradeName": "QUIET THUNDER", "status": "Active", "registeredOn": "2022-11-15", "address": "Level 2, Garaj Tower, Badal Avenue, Demopur 000121" },
+    { "value": "99DEMPX9999X1Z9", "legalName": "INACTIVE TEST PERSON", "tradeName": "CANCELLED TEST TRADERS", "status": "Cancelled", "registeredOn": "2019-01-01", "address": "Nowhere Road, Demopur 000999" }
+  ],
+  "udyam": [
+    { "value": "UDYAM-XX-00-0000112", "name": "GIGGLE PICKLE FOODS", "enterpriseType": "Micro", "registeredOn": "2023-02-14" },
+    { "value": "UDYAM-XX-00-0000118", "name": "ZIPPY ZEBRA GADGETS", "enterpriseType": "Micro", "registeredOn": "2026-08-05" }
+  ],
+  "cin": [
+    { "value": "U00000XX2021PTC000102", "name": "CLOUD NINE CUSHIONS PRIVATE LIMITED", "status": "active", "incorporatedOn": "2021-03-15", "authorisedCapital": 1000000, "paidUpCapital": 500000, "people": ["Arjun Takiya", "Bela Razai"], "address": "Unit 4, Featherbed Estate, Takiya Road, Demopur 000102", "listed": false },
+    { "value": "U00000XX2018PTC000111", "name": "MOONBEAM KITES PRIVATE LIMITED", "status": "active", "incorporatedOn": "2018-06-10", "authorisedCapital": 2500000, "paidUpCapital": 1500000, "people": ["Gagan Patangbaaz", "Hema Manjha"], "address": "5 Patang Terrace, Uttarayan Road, Demopur 000111", "listed": false },
+    { "value": "U00000XX2009PTC000116", "name": "DUSTY ATTIC ANTIQUES PRIVATE LIMITED", "status": "struck_off", "incorporatedOn": "2009-11-03", "authorisedCapital": 500000, "paidUpCapital": 100000, "people": ["Lalit Purana", "Mala Purana"], "address": "Godown 7, Kabadi Lane, Purana Bazaar, Demopur 000116", "listed": false }
+  ],
+  "llpin": [
+    { "value": "DEM-0104", "name": "JOLLY JALEBI EVENTS LLP", "status": "active", "incorporatedOn": "2020-08-01", "authorisedCapital": 0, "paidUpCapital": 300000, "people": ["Chintu Jalebi", "Dolly Imarti"], "address": "9 Mithai Chowk, Imarti Bazaar, Demopur 000104", "listed": false },
+    { "value": "DEM-0115", "name": "WOBBLY LADDER CONSULTANTS LLP", "status": "active", "incorporatedOn": "2023-01-20", "authorisedCapital": 0, "paidUpCapital": 100000, "people": ["Kamal Seedhi", "Neha Paidaan"], "address": "3rd Floor, Seedhi Chambers, Upar Road, Demopur 000115", "listed": false },
+    { "value": "DEM-0121", "name": "QUIET THUNDER STUDIOS LLP", "status": "active", "incorporatedOn": "2022-09-09", "authorisedCapital": 0, "paidUpCapital": 200000, "people": ["Uma Garaj", "Vikram Bijli"], "address": "Level 2, Garaj Tower, Badal Avenue, Demopur 000121", "listed": false }
+  ],
+  "bank": [
+    { "accountNumber": "000000010101", "ifsc": "DEMO0000101", "nameAtBank": "MEERA CHAIWALA", "result": "verified" },
+    { "accountNumber": "000000010102", "ifsc": "DEMO0000102", "nameAtBank": "CLOUD NINE CUSHIONS PVT LTD", "result": "verified" },
+    { "accountNumber": "000000010103", "ifsc": "DEMO0000103", "nameAtBank": "PINTU PENCILWALA", "result": "verified" },
+    { "accountNumber": "000000010104", "ifsc": "DEMO0000104", "nameAtBank": "JOLLY JALEBI EVENTS LLP", "result": "verified" },
+    { "accountNumber": "000000010105", "ifsc": "DEMO0000105", "nameAtBank": "HOPSCOTCH TOYS & CO", "result": "verified" },
+    { "accountNumber": "000000010111", "ifsc": "DEMO0000111", "nameAtBank": "MOONBEAM KITES PRIVATE LIMITED", "result": "verified" },
+    { "accountNumber": "000000010112", "ifsc": "FAKE0000112", "nameAtBank": "BUBBLY SODA TRADERS", "result": "verified" },
+    { "accountNumber": "000000010113", "ifsc": "DEMO0000113", "nameAtBank": "BOBBY DOODLEWALA", "result": "verified" },
+    { "accountNumber": "000000010114", "ifsc": "DEMO0000114", "nameAtBank": "EVERYTHING BAZAAR AND SONS", "result": "verified" },
+    { "accountNumber": "000000010115", "ifsc": "DEMO0000115", "nameAtBank": "WOBBLY LADDER CONSULTANTS LLP", "result": "verified" },
+    { "accountNumber": "000000010116", "ifsc": "DEMO0000116", "nameAtBank": "DUSTY ATTIC ANTIQUES PVT LTD", "result": "verified" },
+    { "accountNumber": "000000010117", "ifsc": "DEMO0000117", "nameAtBank": "NANDU AAMRAS", "result": "verified" },
+    { "accountNumber": "000000010118", "ifsc": "DEMO0000118", "nameAtBank": "OMI DHAARI", "result": "verified" },
+    { "accountNumber": "000000010119", "ifsc": "DEMO0000119", "nameAtBank": "PARI LAKEER", "result": "verified" },
+    { "accountNumber": "000000010121", "ifsc": "DEMO0000121", "nameAtBank": "QUIET THUNDER STUDIOS LLP", "result": "verified" },
+    { "accountNumber": "000000099999", "ifsc": "DEMO0000999", "nameAtBank": "", "result": "failed" }
+  ],
+  "banks": {
+    "DEMO": "Demo Bank of Nowhere",
+    "FAKE": "Fake Cooperative Bank",
+    "TEST": "Test Savings Bank"
+  }
+}
