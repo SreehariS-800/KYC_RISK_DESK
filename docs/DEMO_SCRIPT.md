@@ -36,7 +36,7 @@ Pick one of these. Each shows a risk idea in one screen.
 
 - **PAN that belongs to someone else.** Agent desk, open **Wobbly Ladder**, Risk tab. The LLP gave a personal PAN in another name, so rule R002 fires and the case lands in the medium band.
 - **Look-alike merchants.** Open **Zippy Zebra Gadgets**, Risk tab. The linked-merchants panel shows a second shop with a near-identical website and the same phone number. (No rule scores this yet.)
-- **Live rules.** Risk dashboard, **Rules**. Switch a rule off and watch the scores in the table change at once.
+- **Live rules.** Risk dashboard, **Rules**. Switch off R002 and watch Wobbly Ladder drop from 45 to 0 in the table at once.
 - **Restricted wording.** Open **Miracle Mango Wellness**, Website and app tab. The website checks show "miracle cure" and the pages it appears on. (No rule scores this yet.)
 
 ## After recording

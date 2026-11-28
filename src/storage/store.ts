@@ -10,8 +10,9 @@ import { captureWebsite } from '../logic/capture.ts';
 import { buildSeedCases } from './seed.ts';
 import { deleteAllFiles } from './files.ts';
 
-// The number goes up when the shipped rules change, so returning visitors
-// start fresh with the new rules instead of the copy saved in their browser.
+// v2 started when the placeholder rules were replaced by the owner's rules,
+// so browsers holding the old placeholder rules start fresh once.
+// Later rule changes are picked up without changing this name: see initStore.
 const STORAGE_KEY = 'kycdesk.v2';
 
 export interface State {
@@ -26,7 +27,12 @@ const listeners = new Set<() => void>();
 function setState(next: State): void {
   state = next;
   if (next.ready) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ cases: next.cases, rulesYaml: next.rulesYaml }));
+    // shippedRules remembers which rules.yaml this browser last saw, so a later
+    // change to the file can be told apart from an edit made by the visitor.
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ cases: next.cases, rulesYaml: next.rulesYaml, shippedRules: DEFAULT_RULES_YAML }),
+    );
   }
   listeners.forEach((listener) => listener());
 }
@@ -59,8 +65,12 @@ export async function initStore(): Promise<void> {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
-      const parsed = JSON.parse(saved) as { cases: Case[]; rulesYaml: string };
-      setState({ ready: true, cases: parsed.cases, rulesYaml: parsed.rulesYaml ?? DEFAULT_RULES_YAML });
+      const parsed = JSON.parse(saved) as { cases: Case[]; rulesYaml?: string; shippedRules?: string };
+      // If the visitor never edited the rules (saved rules = the shipped rules they
+      // last saw), follow the current src/config/rules.yaml. If they did edit them
+      // on the Rules page, keep their edit. Saved cases are kept either way.
+      const visitorEdited = parsed.rulesYaml !== undefined && parsed.rulesYaml !== parsed.shippedRules;
+      setState({ ready: true, cases: parsed.cases, rulesYaml: visitorEdited ? parsed.rulesYaml! : DEFAULT_RULES_YAML });
       return;
     } catch {
       // Saved data is unreadable. Fall through and start fresh.
