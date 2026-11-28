@@ -53,7 +53,36 @@ export function Queue() {
         </Select>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-line bg-sheet">
+      {/* Phones: one card per case. Wider screens: the table below. */}
+      <ul className="space-y-2 sm:hidden">
+        {rows.map((c) => {
+          const assessed = risk.get(c.id);
+          return (
+            <li key={c.id}>
+              <Link to={`/agent/case/${c.id}`} className="block rounded-lg border border-line bg-sheet p-3 hover:border-stamp">
+                <span className="flex items-start justify-between gap-2">
+                  <span className="min-w-0">
+                    <span className="block font-semibold">{c.app.brandName || c.app.legalName || 'Not named yet'}</span>
+                    <span className="block text-[13px] text-ink-soft">
+                      <span className="id-text">{c.id}</span>, {ENTITY_LABEL[c.app.entityType]}
+                    </span>
+                  </span>
+                  <CaseStamp status={c.status} />
+                </span>
+                <span className="mt-2 flex items-center justify-between gap-2 text-[13px] text-ink-soft">
+                  {c.status === 'draft' || !assessed ? <span>Not scored</span> : (
+                    <span className="flex items-center gap-2"><BandStamp band={assessed.result.band} />{assessed.result.score}</span>
+                  )}
+                  <span>{c.submittedAt ? formatDate(c.submittedAt) : 'Not submitted'}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+        {rows.length === 0 && <li className="rounded-lg border border-line bg-sheet p-6 text-center text-ink-soft">No cases match. Clear the search or filters.</li>}
+      </ul>
+
+      <div className="hidden overflow-x-auto rounded-lg border border-line bg-sheet sm:block">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
             <tr className="border-b border-line text-left text-ink-soft">

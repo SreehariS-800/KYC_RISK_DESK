@@ -23,6 +23,21 @@ export async function buildSeedCases(today: Date, capture: CaptureFn): Promise<C
     return d.toISOString();
   };
 
+  // Capture every seeded website up front, all at once, instead of one case at a time.
+  // This is what keeps the first visit fast. Each case then gets its own copy
+  // stamped with that case's own date, so the "Captured on" times stay as before.
+  const seedPersonaIds = ['moonbeam-kites', 'giggle-pickle', 'doodle-den', 'everything-bazaar', 'wobbly-ladder', 'dusty-attic', 'miracle-mango', 'zippy-zebra', 'speedy-stripe', 'quiet-thunder'];
+  const urls = [...new Set(seedPersonaIds.map((id) => findPersona(id)!.websiteUrl).filter((u): u is string => !!u))];
+  const captured = new Map(await Promise.all(urls.map(async (url) => [url, await capture(url, '')] as const)));
+  function captureFor(url: string, when: string): Capture | undefined {
+    const shared = captured.get(url);
+    if (!shared) return undefined;
+    const copy = structuredClone(shared);
+    copy.capturedAt = when;
+    for (const page of copy.pages) page.capturedAt = when;
+    return copy;
+  }
+
   let nextNumber = 1001;
   // Starts a case from a persona and submits it (unless it is left as a draft).
   async function start(personaId: string, daysAgo: number, draftUpToStep?: number): Promise<Case> {
@@ -35,7 +50,7 @@ export async function buildSeedCases(today: Date, capture: CaptureFn): Promise<C
       return c;
     }
     if (c.app.websiteUrl) {
-      c.app.capture = await capture(c.app.websiteUrl, created);
+      c.app.capture = captureFor(c.app.websiteUrl, created);
       // Link fields are prefilled from the capture, as they would be in the form.
       for (const page of c.app.capture?.pages ?? []) {
         if (page.kind !== 'home' && page.kind !== 'other' && !c.app.links[page.kind]) c.app.links[page.kind] = page.url;

@@ -5,7 +5,9 @@ import { createDraft, useStore } from '../storage/store.ts';
 import { Button, CaseStamp, Stamp } from '../ui/kit.tsx';
 import { ENTITY_LABEL } from '../logic/items.ts';
 
-export const SAMPLE_CASE_ID = 'KYC-1008';
+// Wobbly Ladder: the seeded case where a risk rule fires, so the Risk tab has something to show.
+export const SAMPLE_CASE_ID = 'KYC-1005';
+export const CODE_URL = 'https://github.com/SreehariS-800/KYC_RISK_DESK';
 
 export function Landing() {
   const navigate = useNavigate();
@@ -32,7 +34,7 @@ export function Landing() {
           <Button variant="primary" size="lg" onClick={startAsMerchant}>Start as a merchant</Button>
           <Link to="/agent"><Button size="lg">Open the agent desk</Button></Link>
           {sample && (
-            <Link to={`/agent/case/${sample.id}`}><Button size="lg">Open a sample case</Button></Link>
+            <Link to={`/agent/case/${sample.id}?tab=risk`}><Button size="lg">Open a sample case</Button></Link>
           )}
         </div>
 
@@ -50,6 +52,12 @@ export function Landing() {
             </li>
           ))}
         </ol>
+
+        <p className="mt-10 max-w-xl border-t border-line pt-4 text-sm text-ink-soft">
+          Designed by Sreehari S, a merchant onboarding analyst, as a portfolio project. Built from public information only,
+          with Claude Code writing the software.{' '}
+          <a href={CODE_URL} target="_blank" rel="noreferrer" className="font-semibold text-stamp underline">See the code on GitHub</a>
+        </p>
       </div>
 
       {/* A case file, stamped: the most recognisable thing on a KYC desk. */}

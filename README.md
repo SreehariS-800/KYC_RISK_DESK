@@ -1,8 +1,27 @@
 # KYC Desk (demo)
 
-A working model of the merchant onboarding (KYC) desk a small payment aggregator in India would run. One person plays both sides in one browser: apply as a merchant, review the application as the onboarding agent, activate products, and see the merchant's approved screen.
+**Try it: https://sreeharis-800.github.io/KYC_RISK_DESK/** (no sign-up; nothing leaves your browser)
 
-**Everything is synthetic.** No real people, businesses, PAN, Aadhaar, GSTIN, bank accounts or websites. There is no server: all data stays in the viewer's browser.
+A working model of the merchant onboarding (KYC) desk a payment aggregator in India would run. You apply as a merchant, then switch chairs and review your own application as the onboarding agent: check each item against its evidence, read the risk score, and activate products only when every condition passes.
+
+![The landing page](docs/screenshots/landing.jpg)
+
+## What it shows about onboarding and merchant risk
+
+- **Evidence before decisions.** Every review item (PAN, Aadhaar OTP, registry record, each website policy page, the bank account) sits beside its evidence: the values entered, the check result, the document or the captured web page. Approve, Not required, or Reject with a reason the merchant sees.
+- **Risk rules as data, written by a risk analyst.** The score comes from [`rules.yaml`](src/config/rules.yaml), which anyone can read and edit live in the app. The design principles are in the file: hard stops only for verified facts with no innocent explanation; one red flag forces a human review, two together reach high risk.
+- **A gate, not a judgment call, for activation.** Products switch on only when every item is cleared, the key items are Approved (not just waived), the category codes are set, risk is reviewed with a note, and no hard-stop rule has fired.
+- **Signals beyond the form.** The app reads the merchant's website (missing policy pages, restricted wording, product spread) and links merchants that share a bank account, phone, email, address or a near-identical website.
+
+| Evidence beside each decision | Risk score from editable rules | The merchant's approved screen |
+|---|---|---|
+| ![Evidence for a PAN that does not fit the entity](docs/screenshots/evidence.jpg) | ![Risk tab with a fired rule](docs/screenshots/risk-tab.jpg) | ![Approved screen with active products](docs/screenshots/approved.jpg) |
+
+**Status:** the onboarding flow is complete. The risk rule set is a draft being written rule by rule (identity consistency first); see the notes at the bottom of [`rules.yaml`](src/config/rules.yaml) for what comes next.
+
+**Everything is synthetic.** No real people, businesses, PAN, Aadhaar, GSTIN, bank accounts or websites, and no real payment company's names, tools or processes. Built from public information only.
+
+**Who built it.** Designed by Sreehari S, a merchant onboarding analyst: the onboarding flow, the review items, the risk rules and the activation gate. The software was written with [Claude Code](https://claude.com/claude-code), an AI coding tool.
 
 ## What you can do in it
 

@@ -92,41 +92,54 @@ export const demoSiteProvider: CaptureProvider = {
     const folder = `demo-sites/${slug}/`;
     const pages: PageSnapshot[] = [];
     const linkTexts = new Map<string, string[]>(); // file -> texts of links pointing to it
-    const queue = ['index.html'];
-    const seen = new Set(queue);
+    const seen = new Set(['index.html']);
 
-    while (queue.length > 0 && pages.length < MAX_PAGES) {
-      const file = queue.shift()!;
-      let html = '';
+    // Reads one page. Returns '' when it is missing or is not a bundled demo page.
+    async function load(file: string): Promise<string> {
       try {
         const response = await fetch(new URL(folder + file, document.baseURI));
-        html = response.ok ? await response.text() : '';
+        const html = response.ok ? await response.text() : '';
+        // Every bundled demo page carries this marker. Anything else is not a demo page.
+        return html.includes('data-demo-site') ? html : '';
       } catch {
-        html = '';
+        return '';
       }
-      // Every bundled demo page carries this marker. Anything else is not a demo page.
-      if (!html.includes('data-demo-site')) continue;
+    }
 
-      const parsed = parsePage(html);
-      for (const link of parsed.links) {
-        linkTexts.set(link.file, [...(linkTexts.get(link.file) ?? []), link.text]);
-        if (!seen.has(link.file)) {
-          seen.add(link.file);
-          queue.push(link.file);
+    // Reads the site one layer at a time: the home page, then every page it links to
+    // (all fetched together, so the wait is one round trip per layer, not per page),
+    // then the pages those link to, and so on. Results are handled in the order the
+    // links were found, so the page list comes out the same on every run.
+    let layer = ['index.html'];
+    while (layer.length > 0 && pages.length < MAX_PAGES) {
+      const htmls = await Promise.all(layer.map(load));
+      const nextLayer: string[] = [];
+      for (let i = 0; i < layer.length && pages.length < MAX_PAGES; i++) {
+        const file = layer[i];
+        const html = htmls[i];
+        if (!html) continue;
+        const parsed = parsePage(html);
+        for (const link of parsed.links) {
+          linkTexts.set(link.file, [...(linkTexts.get(link.file) ?? []), link.text]);
+          if (!seen.has(link.file)) {
+            seen.add(link.file);
+            nextLayer.push(link.file);
+          }
         }
+        const isHome = file === 'index.html';
+        pages.push({
+          url: `https://${slug}.demo/${isHome ? '' : file}`,
+          openUrl: folder + file,
+          kind: isHome ? 'home' : 'other', // decided below, once all link texts are known
+          title: parsed.title,
+          heading: parsed.heading,
+          headings: parsed.headings,
+          excerpt: parsed.text.slice(0, 260),
+          text: parsed.text.slice(0, 4000),
+          capturedAt: now,
+        });
       }
-      const isHome = file === 'index.html';
-      pages.push({
-        url: `https://${slug}.demo/${isHome ? '' : file}`,
-        openUrl: folder + file,
-        kind: isHome ? 'home' : 'other', // decided below, once all link texts are known
-        title: parsed.title,
-        heading: parsed.heading,
-        headings: parsed.headings,
-        excerpt: parsed.text.slice(0, 260),
-        text: parsed.text.slice(0, 4000),
-        capturedAt: now,
-      });
+      layer = nextLayer;
     }
 
     if (pages.length === 0) {

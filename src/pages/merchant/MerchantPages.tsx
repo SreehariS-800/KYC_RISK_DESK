@@ -119,7 +119,7 @@ function Tracker({ c }: { c: Case }) {
   const stage = c.status === 'activated' || c.status === 'rejected' ? 3 : 2;
   const labels = ['Submitted', c.status === 'action_required' ? 'Waiting for you' : 'Under review', c.status === 'rejected' ? 'Not approved' : 'Approved'];
   return (
-    <ol className="flex items-center gap-2 text-sm">
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
       {labels.map((label, i) => {
         const n = i + 1;
         const done = n < stage || (n === 3 && stage === 3);
@@ -129,7 +129,7 @@ function Tracker({ c }: { c: Case }) {
           : 'border-line text-ink-soft/60';
         return (
           <li key={label} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden className={`h-0.5 w-6 sm:w-12 ${n <= stage ? 'bg-ok' : 'bg-line'}`} />}
+            {i > 0 && <span aria-hidden className={`h-0.5 w-3 sm:w-12 ${n <= stage ? 'bg-ok' : 'bg-line'}`} />}
             <span className={`flex h-6 w-6 items-center justify-center rounded-full border-2 text-xs font-bold ${tone}`}>{done ? '✓' : n}</span>
             <span className={current || done ? 'font-semibold' : 'text-ink-soft'}>{label}</span>
           </li>

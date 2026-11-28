@@ -205,8 +205,8 @@ export function ApplyForm() {
   // ----- Normal mode: the six-step form -----
   const firstIncomplete = [1, 2, 3, 4, 5].find((s) => stepProblems(app, s).length > 0) ?? 6;
   return (
-    <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
-      <nav aria-label="Form steps" className="lg:sticky lg:top-4 lg:self-start">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[220px_1fr]">
+      <nav aria-label="Form steps" className="min-w-0 lg:sticky lg:top-4 lg:self-start">
         <p className="mb-2 text-[13px] text-ink-soft">Application <span className="id-text">{c.id}</span></p>
         <ol className="flex gap-1 overflow-x-auto lg:block lg:space-y-1">
           {STEP_TITLES.map((title, i) => {
@@ -235,7 +235,7 @@ export function ApplyForm() {
         </ol>
       </nav>
 
-      <div className="max-w-3xl">
+      <div className="min-w-0 max-w-3xl">
         <PageTitle title={STEP_TITLES[step - 1]} sub={`Step ${step} of 6`} />
         <SampleFill app={app} step={step} update={update} />
         {stepBody}

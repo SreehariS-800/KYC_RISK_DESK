@@ -65,10 +65,13 @@ Choices made where the build spec was silent. Where two options were open, the s
 ## Shell, seed and wording
 
 43. **Eleven seeded cases**, built by replaying real actions, with dates spread over the last twelve days.
-44. **"Open a sample case"** opens Zippy Zebra Gadgets, one of the look-alike pair.
+44. **"Open a sample case"** opens Wobbly Ladder on its Risk tab: under the owner's current rules it is the one seeded case where a rule fires. Revisit when more rules are written.
 45. **Case numbers** look like `KYC-1001`.
 46. **Emails come from "Demo Payments"**, a made-up payment aggregator.
 47. **Which side am I on.** The merchant side has a light top bar; the agent desk and risk pages have a dark one.
 48. **Reset demo data** asks for confirmation first.
 49. **Tests do not read the real rules.** Tests that need particular rules (hard stop, look-alike, bank mismatch) score cases against `src/logic/fixtures/placeholder-rules.yaml`, a frozen copy of the original placeholder rules. Only one test reads `src/config/rules.yaml`, and it checks just that the file is valid and uses known signal names. So editing the rules never blocks the live site from updating.
 50. **Rule changes reach returning visitors automatically.** The browser saves the rules together with a copy of the `rules.yaml` it last saw. On the next visit, if the saved rules are that same text (the visitor never edited them), the app switches to the current `rules.yaml`. If the visitor edited them on the Rules page, their edit is kept until they press Reset. Saved cases are kept either way. The storage name moved to `kycdesk.v2` once, when the placeholder rules were replaced, because older saves did not record which rules they came from.
+51. **First visit is fast.** The seeded websites are read all at once, and within each site every page linked from the same page is fetched together. Before, the 44 pages were read one after another (about 12 seconds on the live site).
+52. **On phones the agent queue is a list of cards**, one per case, instead of a table that needed sideways scrolling. The table returns from tablet width up.
+53. **Credit line on the landing page and in the README.** It names the owner (Sreehari S, as on his commits), describes him as a merchant onboarding analyst, says the software was written with Claude Code, and links to the code. Being open about the AI tool avoids an awkward question in an interview.
