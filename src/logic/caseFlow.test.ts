@@ -9,7 +9,7 @@ import {
 import { stepProblems } from './formRules.ts';
 import { listItems } from './items.ts';
 import { assessCase } from './risk.ts';
-import { defaultRules, fakeCapture, fullyReviewed, NOW, POLICY_SET, submittedCase, TODAY } from './testHelpers.ts';
+import { placeholderRules, fakeCapture, fullyReviewed, NOW, POLICY_SET, submittedCase, TODAY } from './testHelpers.ts';
 import { verifyAadhaarOtp, verifyPan, pennyDrop } from './verifications.ts';
 
 const site = () => fakeCapture([['home', 'a small shop'], ['products', 'things', ['Things']], ...POLICY_SET]);
@@ -133,7 +133,7 @@ describe('seed data', () => {
     const activated = cases.find((c) => c.status === 'activated')!;
     // Look at it as it was just before activation.
     const before = { ...activated, status: 'submitted' as const };
-    const gate = checkActivationGate(before, assessCase(before, [before], defaultRules(), TODAY).result);
+    const gate = checkActivationGate(before, assessCase(before, [before], placeholderRules(), TODAY).result);
     expect(gate.conditions.map((c) => c.blocking)).toEqual([[], [], [], []]);
   });
 });

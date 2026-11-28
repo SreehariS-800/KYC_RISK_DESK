@@ -34,10 +34,10 @@ Run through it once before recording. It takes about four minutes the first time
 
 Pick one of these. Each shows a risk idea in one screen.
 
-- **Look-alike merchants.** Agent desk, open **Zippy Zebra Gadgets**, Risk tab. Two shops with near-identical websites and the same phone number. Rule R005 fires.
-- **Hard stop.** Open **Dusty Attic**, Activation tab. The registry shows the company struck off, so activation is blocked whatever else is approved.
+- **PAN that belongs to someone else.** Agent desk, open **Wobbly Ladder**, Risk tab. The LLP gave a personal PAN in another name, so rule R002 fires and the case lands in the medium band.
+- **Look-alike merchants.** Open **Zippy Zebra Gadgets**, Risk tab. The linked-merchants panel shows a second shop with a near-identical website and the same phone number. (No rule scores this yet.)
 - **Live rules.** Risk dashboard, **Rules**. Switch a rule off and watch the scores in the table change at once.
-- **Restricted wording.** Open **Miracle Mango Wellness**, Website and app tab. The website checks list the phrases found and the pages they are on.
+- **Restricted wording.** Open **Miracle Mango Wellness**, Website and app tab. The website checks show "miracle cure" and the pages it appears on. (No rule scores this yet.)
 
 ## After recording
 

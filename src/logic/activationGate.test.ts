@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { checkActivationGate, productChoices } from './activationGate.ts';
 import { decideItem, setMcc, setRiskReview } from './caseActions.ts';
 import { assessCase } from './risk.ts';
-import { defaultRules, fakeCapture, fullyReviewed, NOW, POLICY_SET, submittedCase, TODAY } from './testHelpers.ts';
+import { placeholderRules, fakeCapture, fullyReviewed, NOW, POLICY_SET, submittedCase, TODAY } from './testHelpers.ts';
 
-const rules = defaultRules();
+const rules = placeholderRules();
 const site = () => fakeCapture([['home', 'a small shop'], ['products', 'things', ['Things']], ...POLICY_SET]);
 const gateFor = (c: ReturnType<typeof submittedCase>) => checkActivationGate(c, assessCase(c, [c], rules, TODAY).result);
 

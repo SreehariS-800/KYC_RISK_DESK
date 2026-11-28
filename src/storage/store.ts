@@ -10,7 +10,9 @@ import { captureWebsite } from '../logic/capture.ts';
 import { buildSeedCases } from './seed.ts';
 import { deleteAllFiles } from './files.ts';
 
-const STORAGE_KEY = 'kycdesk.v1';
+// The number goes up when the shipped rules change, so returning visitors
+// start fresh with the new rules instead of the copy saved in their browser.
+const STORAGE_KEY = 'kycdesk.v2';
 
 export interface State {
   ready: boolean; // false while the seed data is being prepared

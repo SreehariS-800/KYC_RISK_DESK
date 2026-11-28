@@ -42,12 +42,12 @@ Choices made where the build spec was silent. Where two options were open, the s
 27. **`product_category_count`** is the number of section headings on the products page.
 28. **`restricted_keyword_hits`** is the number of different restricted keywords found, not the number of times they appear.
 29. **Website similarity** compares runs of three words across the home, products and other pages. Policy and contact pages are left out because they read alike on most shops. 80% or more counts as a look-alike.
-30. **The restricted keyword list ships with four real phrases**, not `placeholder1, placeholder2`, so the restricted-wording demo site has something to trip. They are marked as a placeholder list.
+30. **Restricted keywords** come from the owner's rules file (29 words from public prohibited-business lists). On the bundled demo sites only Miracle Mango matches, on "miracle cure". Matching is plain text search, so a keyword also matches inside a longer word.
 
 ## Risk
 
 31. **Risk is never stored.** Score, band, fired rules and links are worked out fresh each time. This is what makes re-scoring live.
-32. **Exactly five placeholder rules.** They cover bank name mismatch, missing policy pages, restricted wording, struck-off registry (hard stop) and look-alike website with a shared contact. Two seeded scenarios have no rule on purpose: the PAN that does not fit its entity and the mixed catalogue. Both show clearly in the signals and website checks, ready for you to write the rule.
+32. **The rules are the owner's draft (v0.1), replacing the five placeholder rules the demo first shipped with.** Two comment lines naming a real payment aggregator were reworded to "a payment aggregator's public …", because the spec bans real company names and the Rules page shows the file on screen. The rules themselves are unchanged. The original placeholder rules are kept as a test fixture (see 49). What the placeholder set covered: They cover bank name mismatch, missing policy pages, restricted wording, struck-off registry (hard stop) and look-alike website with a shared contact. Two seeded scenarios have no rule on purpose: the PAN that does not fit its entity and the mixed catalogue. Both show clearly in the signals and website checks, ready for you to write the rule.
 33. **`mcc_risk_tier` before the agent sets an MCC** uses the merchant's own category. If there is none it is "medium".
 34. **`business_age_months`** uses the registry incorporation date, else the GST registration date, else the Udyam date, else "na".
 35. **`signatory_in_registry`** is true when the signatory's name matches a registry name at 80% or more.
@@ -70,3 +70,5 @@ Choices made where the build spec was silent. Where two options were open, the s
 46. **Emails come from "Demo Payments"**, a made-up payment aggregator.
 47. **Which side am I on.** The merchant side has a light top bar; the agent desk and risk pages have a dark one.
 48. **Reset demo data** asks for confirmation first.
+49. **Tests do not read the real rules.** Tests that need particular rules (hard stop, look-alike, bank mismatch) score cases against `src/logic/fixtures/placeholder-rules.yaml`, a frozen copy of the original placeholder rules. Only one test reads `src/config/rules.yaml`, and it checks just that the file is valid and uses known signal names. So editing the rules never blocks the live site from updating.
+50. **Saved browser data is versioned.** The browser stores cases and rules under a key that ends in a version number (`kycdesk.v2`). The number goes up when the shipped rules change, so returning visitors get the new rules instead of an old copy. Their saved cases are reset at the same time.

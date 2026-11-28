@@ -181,7 +181,7 @@ Type one of these in the website field and the app reads the bundled pages. Any 
 | `https://moonbeam-kites.demo` | Clean store (used by the seeded activated case). |
 | `https://doodle-den.demo` | Missing policy pages: no terms, privacy or refund page. |
 | `https://everything-bazaar.demo` | Mixed catalogue: 8 unrelated product categories. |
-| `https://miracle-mango.demo` | Restricted wording: "miracle cure", "no prescription needed", "guaranteed returns". |
+| `https://miracle-mango.demo` | Restricted wording: matches "miracle cure" from the keyword list. |
 | `https://zippy-zebra.demo` | Look-alike pair, 1 of 2. |
 | `https://speedy-stripe.demo` | Look-alike pair, 2 of 2. Same text as Zippy Zebra, same phone number, no postal address. |
 
@@ -193,6 +193,6 @@ Type one of these in the website field and the app reads the bundled pages. Any 
 | `DEMPX9999X` | PAN | PAN is inactive |
 | `99DEMPX9999X1Z9` | GSTIN | GSTIN is cancelled |
 | `000000099999` with `DEMO0000999` | Bank | Penny drop fails |
-| `U00000XX2009PTC000116` | CIN | Company is struck off (fires the hard-stop rule) |
-| `DEMPW0115H` on an LLP | PAN | 4th letter is P, should be F |
+| `U00000XX2009PTC000116` | CIN | Company is struck off (`registry_status` = struck_off) |
+| `DEMPW0115H` on an LLP | PAN | 4th letter is P, should be F; the name on it is a person's, so R002 fires |
 | `000000010112` with `FAKE0000112` | Bank | Name at bank is BUBBLY SODA TRADERS (name mismatch) |

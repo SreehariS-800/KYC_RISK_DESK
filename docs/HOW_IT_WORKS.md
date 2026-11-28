@@ -137,4 +137,6 @@ Each `*.test.ts` file in `src/logic/` sits next to the logic it tests. Run them 
 | `rulesEngine.test.ts` | operators, all/any groups, scoring, bands, hard stop, YAML validation |
 | `signals.test.ts` | signals for clean and problem cases, linked merchants, website helpers |
 | `activationGate.test.ts` | each of the four gate conditions, and product eligibility |
+The tests score cases against a frozen test copy of the original placeholder rules (`src/logic/fixtures/placeholder-rules.yaml`), not your real `rules.yaml`. So you can change the real rules without breaking a test.
+
 | `caseFlow.test.ts` | items per entity type, the send-back loop, emails, the seed data, and that no full Aadhaar is ever stored |

@@ -63,7 +63,7 @@ Everything you are likely to edit is a data file in `src/config/`:
 
 | File | What it holds |
 |---|---|
-| `rules.yaml` | Risk rules, score bands, restricted keywords. Five PLACEHOLDER rules ship with the demo. |
+| `rules.yaml` | Risk rules, score bands, restricted keywords. Draft rule set, being written rule by rule. |
 | `mcc.json` | Category codes and their risk tier (every tier is a placeholder). |
 | `products.yaml` | Products, their eligibility rules and the fee rate. |
 | `reject-reasons.json` | The reasons an agent can pick when rejecting. |

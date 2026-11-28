@@ -1,6 +1,7 @@
 // Shared helpers for the tests. Not used by the app itself.
 
-import { DEFAULT_RULES_YAML, findPersona } from '../config/index.ts';
+import { findPersona } from '../config/index.ts';
+import placeholderRulesYaml from './fixtures/placeholder-rules.yaml?raw';
 import type { Capture, Case, PageKind, PageSnapshot } from '../types.ts';
 import { applicationFromPersona } from './application.ts';
 import { decideItem, markEmptyOptionalNotRequired, newCase, setMcc, setRiskReview, submitApplication } from './caseActions.ts';
@@ -10,8 +11,12 @@ import { parseRulesYaml, type RulesConfig } from './rulesEngine.ts';
 export const NOW = '2026-11-01T10:00:00.000Z';
 export const TODAY = new Date(NOW);
 
-export function defaultRules(): RulesConfig {
-  return parseRulesYaml(DEFAULT_RULES_YAML).config!;
+// The tests score cases against a fixed copy of the original placeholder rules
+// (fixtures/placeholder-rules.yaml), never against src/config/rules.yaml.
+// So editing the real rules can never make a test fail.
+export const PLACEHOLDER_RULES_YAML: string = placeholderRulesYaml;
+export function placeholderRules(): RulesConfig {
+  return parseRulesYaml(PLACEHOLDER_RULES_YAML).config!;
 }
 
 // A made-up captured website. Each entry is [kind, text, headings].

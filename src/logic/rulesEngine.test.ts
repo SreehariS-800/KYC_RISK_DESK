@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_RULES_YAML } from '../config/index.ts';
+import { SIGNAL_NAMES } from './signalNames.ts';
+import { PLACEHOLDER_RULES_YAML } from './testHelpers.ts';
 import { parseRulesYaml, scoreCase, setRuleEnabled, testCondition, testGroup, type RulesConfig } from './rulesEngine.ts';
 
 const signals = { bank_name_match: 40, entity_type: 'llp', pan_verified: true, business_age_months: 'na', mcc_risk_tier: 'high' };
@@ -73,12 +75,21 @@ describe('scoring', () => {
 });
 
 describe('reading rules.yaml', () => {
-  it('the shipped file is valid and has 5 PLACEHOLDER rules', () => {
+  // The one test that reads the real rules file. It checks the file is usable,
+  // not what the rules say, so you can change the rules freely.
+  it('the shipped rules.yaml is valid and only uses known signals', () => {
     const { config, errors } = parseRulesYaml(DEFAULT_RULES_YAML);
     expect(errors).toEqual([]);
+    for (const rule of config!.rules) {
+      for (const cond of [...(rule.when.all ?? []), ...(rule.when.any ?? [])]) {
+        expect(SIGNAL_NAMES as readonly string[], rule.id).toContain(cond.signal);
+      }
+    }
+  });
+  it('the test copy of the placeholder rules is valid', () => {
+    const { config, errors } = parseRulesYaml(PLACEHOLDER_RULES_YAML);
+    expect(errors).toEqual([]);
     expect(config!.rules).toHaveLength(5);
-    expect(config!.rules.every((r) => r.name.startsWith('PLACEHOLDER'))).toBe(true);
-    expect(config!.bands).toEqual({ medium: 30, high: 60 });
   });
   it('reports broken YAML', () => {
     expect(parseRulesYaml('bands: [unclosed').errors[0]).toMatch(/YAML could not be read/);
@@ -117,7 +128,7 @@ rules:
     expect(errors).toMatch(/id is used twice/);
   });
   it('switches a rule off and keeps the comments', () => {
-    const text = setRuleEnabled(DEFAULT_RULES_YAML, 'R003', false);
+    const text = setRuleEnabled(PLACEHOLDER_RULES_YAML, 'R003', false);
     const { config } = parseRulesYaml(text);
     expect(config!.rules.find((r) => r.id === 'R003')!.enabled).toBe(false);
     expect(config!.rules.find((r) => r.id === 'R001')!.enabled).toBe(true);

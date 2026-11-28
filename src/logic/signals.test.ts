@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { classifyPage, demoSiteSlug } from './capture.ts';
 import { assessCase } from './risk.ts';
 import { SIGNAL_NAMES } from './signalNames.ts';
-import { defaultRules, fakeCapture, POLICY_SET, submittedCase, TODAY } from './testHelpers.ts';
+import { placeholderRules, fakeCapture, POLICY_SET, submittedCase, TODAY } from './testHelpers.ts';
 import { textSimilarity } from './websiteChecks.ts';
 
-const rules = defaultRules();
+const rules = placeholderRules();
 const cleanSite = () => fakeCapture([['home', 'fresh tea posted from our little shop every single day'], ['products', 'tea and teapots', ['Teas', 'Teapots']], ...POLICY_SET]);
 
 describe('signals for a clean sole proprietor', () => {

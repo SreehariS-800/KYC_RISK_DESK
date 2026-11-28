@@ -1,86 +1,109 @@
-# Risk rules for the KYC Desk demo.
+# rules.yaml: KYC desk demo (synthetic data only)
+# Status: draft v0.1. Identity consistency, rule 1 done (2 tiers).
 #
-# Every rule below is a PLACEHOLDER. Replace them with your own.
-# You can also edit this file live on the "Rules" page inside the app.
-#
-# How a rule works:
-#   when:   a list of conditions under "all" (every one must be true)
-#           or "any" (at least one must be true).
-#   signal: one of the signal names listed in docs/HOW_IT_WORKS.md.
-#   op:     one of  <  <=  >  >=  ==  !=  in  not_in
-#   points: added to the case score when the rule fires.
-#   hard_stop: true means activation is blocked while the rule fires.
+# Rule-set principles agreed so far:
+#   - Hard stops are for verified facts with no innocent explanation
+#     (e.g. registry_status = struck_off). Points are for suspicion
+#     that needs a human to look.
+#   - Inherent risk (entity type, MCC, volume) gets small points.
+#     Red flags (mismatches, dead registrations, links to other
+#     merchants) get the big points.
+#   - Risk appetite: favour onboarding good merchants. A single
+#     flag should force a review, not decide the outcome alone.
+#     Two flags together should reach high.
 
 bands:
   medium: 30   # score 30 to 59
   high: 60     # score 60 and above; below 30 is low
 
-# PLACEHOLDER list. Words searched for on the merchant's website.
+# Seeded from public prohibited-business lists (a payment aggregator's
+# public onboarding FAQ, which mirrors common card-network restrictions).
+# Watch for false positives: "alcohol" also matches hand sanitiser
+# listings, and "replica" matches model-kit shops. Keyword hits
+# should earn points and a review, not a hard stop, unless the
+# MCC is restricted too.
 restricted_keywords:
-  - miracle cure
-  - guaranteed returns
+  - escort
+  - adult toys
+  - liquor
+  - alcohol
+  - cigarette
+  - tobacco
+  - vape
+  - crypto
+  - bitcoin
+  - forex trading
+  - betting
+  - casino
+  - lottery
+  - satta
+  - first copy
   - replica
-  - no prescription needed
+  - counterfeit
+  - fake id
+  - hacking
+  - radar jammer
+  - fireworks
+  - firearm
+  - ammunition
+  - miracle cure
+  - ponzi
+  - mlm
+  - dropshipping
 
 rules:
+  # IDENTITY CONSISTENCY
+
+  # Soft tier: usually a formatting problem (marriage name change,
+  # long names shortened on PAN, initials). Alone it stays low and
+  # only stacks with other flags. Can't stop mule fraud, where a
+  # real person lends a matching PAN; the bank and linked-merchant
+  # rules must catch that.
   - id: R001
-    name: PLACEHOLDER bank name mismatch
-    category: bank
-    enabled: true
-    when:
-      all:
-        - { signal: bank_name_match, op: "<", value: 70 }
-    points: 25
-    hard_stop: false
-    flag: "Name at bank does not match the legal name"
-    suggested_action: "Ask for a bank letter or cancelled cheque"
-
-  - id: R002
-    name: PLACEHOLDER missing policy pages
-    category: website
-    enabled: true
-    when:
-      all:
-        - { signal: app_only, op: "==", value: false }
-        - { signal: missing_policy_pages, op: ">=", value: 2 }
-    points: 20
-    hard_stop: false
-    flag: "Two or more policy pages are missing from the website"
-    suggested_action: "Ask the merchant to publish terms, privacy, refund and contact pages"
-
-  - id: R003
-    name: PLACEHOLDER restricted wording on website
-    category: website
-    enabled: true
-    when:
-      all:
-        - { signal: restricted_keyword_hits, op: ">", value: 0 }
-    points: 35
-    hard_stop: false
-    flag: "Website uses wording from the restricted keyword list"
-    suggested_action: "Review the product pages and confirm the business category"
-
-  - id: R004
-    name: PLACEHOLDER registry shows struck off
+    name: PAN name partial mismatch
     category: identity
     enabled: true
     when:
       all:
-        - { signal: registry_status, op: "==", value: struck_off }
-    points: 60
-    hard_stop: true
-    flag: "Company or LLP is struck off in the registry"
-    suggested_action: "Do not activate. Reject the application"
+        - { signal: pan_name_match, op: ">=", value: 50 }
+        - { signal: pan_name_match, op: "<", value: 75 }
+    points: 10
+    hard_stop: false
+    flag: "Name on PAN only partly matches the declared name"
+    suggested_action: "Ask for name-change proof (marriage certificate or gazette notification) or a corrected PAN"
 
-  - id: R005
-    name: PLACEHOLDER look-alike website sharing a contact
-    category: linked
+  # Hard tier: likely someone else's PAN, but can also be a
+  # proprietor typing the shop name instead of their own name.
+  # 45 = medium alone (forces review); any second flag -> high.
+  - id: R002
+    name: PAN name mismatch
+    category: identity
     enabled: true
     when:
       all:
-        - { signal: website_similarity_max, op: ">=", value: 80 }
-        - { signal: shared_contact_count, op: ">=", value: 1 }
-    points: 40
+        - { signal: pan_name_match, op: "<", value: 50 }
+    points: 45
     hard_stop: false
-    flag: "Website is nearly identical to another merchant that shares a phone or email"
-    suggested_action: "Check whether both merchants are the same person and why they applied twice"
+    flag: "Name on PAN does not match the declared name"
+    suggested_action: "Do not activate until the PAN holder's identity is confirmed"
+
+# NEXT (not yet written, coach session continues)
+#   - GSTIN provided / active / PAN match
+#   - pan_type_matches_entity
+#   - registry_status = struck_off  -> hard stop (agreed in principle;
+#     Companies Act source still to be confirmed)
+#   - signatory_in_registry
+#   Then: bank account, website and policies, business model and MCC,
+#   linked merchants, volume plausibility, hard stops.
+#
+# SIGNALS TO ADD (the app doesn't compute these yet)
+#   - gstin_name_matches_website: does the GST legal or trade name
+#     appear on the website?
+#   - business_proof_count: number of business or activity proofs in
+#     the proprietor's name. Public basis: RBI's default for
+#     proprietary concerns is any two listed documents, or one plus
+#     contact point verification. That rule is written for banks;
+#     how it applies to PAs is unconfirmed.
+#   - website_legal_name_shown: a payment aggregator's public website requirements
+#     list the registered business name as mandatory, alongside T&C,
+#     About us, Contact us (email + phone) and Privacy policy.

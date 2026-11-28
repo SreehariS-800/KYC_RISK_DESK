@@ -138,7 +138,7 @@ export function RiskTab({ c, assessment }: { c: Case; assessment: Assessment }) 
               ))}
             </ul>
           )}
-          <p className="mt-3 text-[13px] text-ink-soft">The shipped rules are placeholders. <Link to="/risk/rules" className="font-semibold text-stamp underline">Edit the rules</Link></p>
+          <p className="mt-3 text-[13px] text-ink-soft">Rules live in src/config/rules.yaml. <Link to="/risk/rules" className="font-semibold text-stamp underline">Edit the rules</Link></p>
         </Panel>
       </div>
 
