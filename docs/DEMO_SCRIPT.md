@@ -37,7 +37,9 @@ Pick one of these. Each shows a risk idea in one screen.
 - **PAN that belongs to someone else.** Agent desk, open **Wobbly Ladder**, Risk tab. The LLP gave a personal PAN in another name, so rule R002 fires and the case lands in the medium band.
 - **Look-alike merchants.** Open **Zippy Zebra Gadgets**, Risk tab. The linked-merchants panel shows a second shop with a near-identical website and the same phone number. (No rule scores this yet.)
 - **Live rules.** Risk dashboard, **Rules**. Switch off R002 and watch Wobbly Ladder drop from 45 to 0 in the table at once.
-- **Restricted wording.** Open **Miracle Mango Wellness**, Website and app tab. The website checks show "miracle cure" and the pages it appears on. (No rule scores this yet.)
+- **Restricted wording.** Open **Miracle Mango Wellness**, Risk tab. "Miracle cure" on the website fires R005: 35 points and a forced review, not a hard stop.
+- **Hard stop.** Open **Sikka Swap**, Activation tab. It applied as a software seller, but its website sells bitcoin. The reviewer set the crypto category code, so R004 blocks activation whatever else is approved.
+- **Trigger a hard stop yourself.** Start as a merchant, pick **Fantasy Fielders** (real-money fantasy cricket) in the sample list, fill and submit. The agent desk shows it as high risk with a hard stop straight away.
 
 ## After recording
 

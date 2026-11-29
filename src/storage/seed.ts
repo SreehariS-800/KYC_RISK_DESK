@@ -26,7 +26,7 @@ export async function buildSeedCases(today: Date, capture: CaptureFn): Promise<C
   // Capture every seeded website up front, all at once, instead of one case at a time.
   // This is what keeps the first visit fast. Each case then gets its own copy
   // stamped with that case's own date, so the "Captured on" times stay as before.
-  const seedPersonaIds = ['moonbeam-kites', 'giggle-pickle', 'doodle-den', 'everything-bazaar', 'wobbly-ladder', 'dusty-attic', 'miracle-mango', 'zippy-zebra', 'speedy-stripe', 'quiet-thunder'];
+  const seedPersonaIds = ['moonbeam-kites', 'giggle-pickle', 'doodle-den', 'everything-bazaar', 'wobbly-ladder', 'dusty-attic', 'miracle-mango', 'zippy-zebra', 'speedy-stripe', 'quiet-thunder', 'sikka-swap'];
   const urls = [...new Set(seedPersonaIds.map((id) => findPersona(id)!.websiteUrl).filter((u): u is string => !!u))];
   const captured = new Map(await Promise.all(urls.map(async (url) => [url, await capture(url, '')] as const)));
   function captureFor(url: string, when: string): Capture | undefined {
@@ -130,6 +130,16 @@ export async function buildSeedCases(today: Date, capture: CaptureFn): Promise<C
   c = sendBack(c, at(7, 13, 5));
   c = replyCustomRequest(c, '1', { text: 'Refunds are covered under Settings > Help in the app. The same text is at this link.', link: 'https://apps.example/quiet-thunder/refunds' }, at(2, 17));
   c = resubmit(c, at(2, 17, 5));
+  cases.push(c);
+
+  // 12. Declared "software", but the website sells crypto. The restricted-wording rule
+  //     flagged it; the agent read the pages and set the crypto category code (6051),
+  //     which makes it a hard stop (rule R004). Next step for the agent: reject.
+  c = await start('sikka-swap', 3);
+  c = decideItem(c, 'legal_name', { status: 'approved' }, at(2, 11));
+  c = decideItem(c, 'pan', { status: 'approved' }, at(2, 11, 2));
+  c = decideItem(c, 'aadhaar', { status: 'approved' }, at(2, 11, 3));
+  c = setMcc(c, '6051', '6051', at(2, 11, 20));
   cases.push(c);
 
   return cases;

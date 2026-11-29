@@ -29,6 +29,8 @@
     { "value": "DEMPK0120S", "name": "SONA KASHTI", "status": "valid" },
     { "value": "DEMFQ0121T", "name": "QUIET THUNDER STUDIOS LLP", "status": "valid" },
     { "value": "DEMPG0121U", "name": "UMA GARAJ", "status": "valid" },
+    { "value": "DEMPS0122V", "name": "RAJU SIKKAWALA", "status": "valid" },
+    { "value": "DEMPB0123W", "name": "BUNTY BALLEBAAZ", "status": "valid" },
     { "value": "DEMPX9999X", "name": "INACTIVE TEST PERSON", "status": "inactive" }
   ],
   "aadhaar": [
@@ -48,6 +50,8 @@
     { "value": "000011110119", "name": "Pari Lakeer", "result": "verified" },
     { "value": "000011110120", "name": "Ravi Kagaz", "result": "verified" },
     { "value": "000011110121", "name": "Uma Garaj", "result": "verified" },
+    { "value": "000011110122", "name": "Raju Sikkawala", "result": "verified" },
+    { "value": "000011110123", "name": "Bunty Ballebaaz", "result": "verified" },
     { "value": "000099999999", "name": "", "result": "failed" }
   ],
   "gstin": [
@@ -56,10 +60,12 @@
     { "value": "99DEMCM0111A1Z1", "legalName": "MOONBEAM KITES PRIVATE LIMITED", "tradeName": "MOONBEAM KITES", "status": "Active", "registeredOn": "2018-08-20", "address": "5 Patang Terrace, Uttarayan Road, Demopur 000111" },
     { "value": "99DEMPA0117M1Z7", "legalName": "NANDU AAMRAS", "tradeName": "MIRACLE MANGO WELLNESS", "status": "Active", "registeredOn": "2026-06-01", "address": "8 Aamras Arcade, Kesar Chowk, Demopur 000117" },
     { "value": "99DEMFQ0121T1Z1", "legalName": "QUIET THUNDER STUDIOS LLP", "tradeName": "QUIET THUNDER", "status": "Active", "registeredOn": "2022-11-15", "address": "Level 2, Garaj Tower, Badal Avenue, Demopur 000121" },
+    { "value": "99DEMPS0122V1Z2", "legalName": "RAJU SIKKAWALA", "tradeName": "SIKKA SWAP", "status": "Active", "registeredOn": "2025-09-01", "address": "Office 3, Taksal Bhavan, Mint Street, Demopur 000122" },
     { "value": "99DEMPX9999X1Z9", "legalName": "INACTIVE TEST PERSON", "tradeName": "CANCELLED TEST TRADERS", "status": "Cancelled", "registeredOn": "2019-01-01", "address": "Nowhere Road, Demopur 000999" }
   ],
   "udyam": [
     { "value": "UDYAM-XX-00-0000112", "name": "GIGGLE PICKLE FOODS", "enterpriseType": "Micro", "registeredOn": "2023-02-14" },
+    { "value": "UDYAM-XX-00-0000123", "name": "FANTASY FIELDERS", "enterpriseType": "Micro", "registeredOn": "2024-03-10" },
     { "value": "UDYAM-XX-00-0000118", "name": "ZIPPY ZEBRA GADGETS", "enterpriseType": "Micro", "registeredOn": "2026-08-05" }
   ],
   "cin": [
@@ -88,6 +94,8 @@
     { "accountNumber": "000000010118", "ifsc": "DEMO0000118", "nameAtBank": "OMI DHAARI", "result": "verified" },
     { "accountNumber": "000000010119", "ifsc": "DEMO0000119", "nameAtBank": "PARI LAKEER", "result": "verified" },
     { "accountNumber": "000000010121", "ifsc": "DEMO0000121", "nameAtBank": "QUIET THUNDER STUDIOS LLP", "result": "verified" },
+    { "accountNumber": "000000010122", "ifsc": "DEMO0000122", "nameAtBank": "RAJU SIKKAWALA", "result": "verified" },
+    { "accountNumber": "000000010123", "ifsc": "DEMO0000123", "nameAtBank": "BUNTY BALLEBAAZ", "result": "verified" },
     { "accountNumber": "000000099999", "ifsc": "DEMO0000999", "nameAtBank": "", "result": "failed" }
   ],
   "banks": {

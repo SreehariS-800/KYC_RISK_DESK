@@ -118,6 +118,35 @@
       "bank": { "accountNumber": "000000010105", "ifsc": "DEMO0000105" }
     },
     {
+      "id": "fantasy-fielders",
+      "label": "Fantasy Fielders: real-money gaming, hard stop",
+      "fresh": true,
+      "entityType": "proprietor",
+      "legalName": "Bunty Ballebaaz",
+      "email": "bunty@fantasy-fielders.example",
+      "phone": "9000000123",
+      "pan": "DEMPB0123W",
+      "aadhaar": "000011110123",
+      "udyam": "UDYAM-XX-00-0000123",
+      "brandName": "Fantasy Fielders",
+      "websiteUrl": "https://fantasy-fielders.example",
+      "links": {
+        "products": "https://fantasy-fielders.example/contests",
+        "terms": "https://fantasy-fielders.example/terms",
+        "privacy": "https://fantasy-fielders.example/privacy",
+        "refund": "https://fantasy-fielders.example/refunds",
+        "contact": "https://fantasy-fielders.example/contact"
+      },
+      "description": "Fantasy cricket app. Players pay an entry fee to join a contest and win cash prizes.",
+      "category": "7995",
+      "monthlyVolume": 3000000,
+      "avgTicket": 250,
+      "registeredAddress": "Flat 11, Sixer Apartments, Boundary Road, Demopur 000123",
+      "operatingAddress": "Flat 11, Sixer Apartments, Boundary Road, Demopur 000123",
+      "products": ["upi", "cards", "payouts"],
+      "bank": { "accountNumber": "000000010123", "ifsc": "DEMO0000123" }
+    },
+    {
       "id": "moonbeam-kites",
       "label": "Moonbeam Kites Pvt Ltd: clean low-risk company",
       "entityType": "company",
@@ -357,6 +386,27 @@
       "operatingAddress": "Level 2, Garaj Tower, Badal Avenue, Demopur 000121",
       "products": ["upi", "cards", "subscriptions"],
       "bank": { "accountNumber": "000000010121", "ifsc": "DEMO0000121" }
+    },
+    {
+      "id": "sikka-swap",
+      "label": "Sikka Swap: declared software, website sells crypto (hard stop)",
+      "entityType": "proprietor",
+      "legalName": "Raju Sikkawala",
+      "email": "raju@sikka-swap.demo",
+      "phone": "9000000122",
+      "pan": "DEMPS0122V",
+      "aadhaar": "000011110122",
+      "gstin": "99DEMPS0122V1Z2",
+      "brandName": "Sikka Swap",
+      "websiteUrl": "https://sikka-swap.demo",
+      "description": "Software subscriptions and digital tools for small traders.",
+      "category": "5817",
+      "monthlyVolume": 4000000,
+      "avgTicket": 5000,
+      "registeredAddress": "Office 3, Taksal Bhavan, Mint Street, Demopur 000122",
+      "operatingAddress": "Office 3, Taksal Bhavan, Mint Street, Demopur 000122",
+      "products": ["upi", "cards", "netbanking"],
+      "bank": { "accountNumber": "000000010122", "ifsc": "DEMO0000122" }
     }
   ]
 }

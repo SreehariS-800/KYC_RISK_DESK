@@ -19,6 +19,7 @@ You do not need to type any of these. On every step of the merchant form, pick a
 | Pintu Teaches | Individual | Pintu Pencilwala | https://pintu-teaches.example | individual tutor, website not captured |
 | Jolly Jalebi | LLP | Jolly Jalebi Events LLP | https://apps.example/jolly-jalebi | LLP, app only |
 | Hopscotch Toys | Partnership firm | Hopscotch Toys & Co | https://hopscotch-toys.example | partnership firm |
+| Fantasy Fielders | Sole proprietor | Bunty Ballebaaz | https://fantasy-fielders.example | real-money fantasy cricket: declares category 7995, so R004 stops it as soon as it is submitted |
 
 ## Seeded cases (already on the agent desk)
 
@@ -30,11 +31,12 @@ You do not need to type any of these. On every step of the merchant form, pick a
 | KYC-1004 | Everything Bazaar | Partnership firm | Submitted | mixed catalogue |
 | KYC-1005 | Wobbly Ladder | LLP | Submitted | PAN does not fit the entity |
 | KYC-1006 | Dusty Attic | Private / Public Ltd | Rejected | struck-off company |
-| KYC-1007 | Miracle Mango Wellness | Sole proprietor | Submitted | restricted wording |
+| KYC-1007 | Miracle Mango Wellness | Sole proprietor | Submitted | restricted wording: R005 fires (35, medium) |
 | KYC-1008 | Zippy Zebra Gadgets | Sole proprietor | Submitted | look-alike website (1 of 2) |
 | KYC-1009 | Speedy Stripe Gizmos | Individual | Resubmitted | look-alike website (2 of 2) |
 | KYC-1010 | Paper Boat | Partnership firm | Draft | unfinished draft |
 | KYC-1011 | Quiet Thunder | LLP | Resubmitted | app only, resubmitted |
+| KYC-1012 | Sikka Swap | Sole proprietor | Submitted | declared software, website sells crypto; agent set MCC 6051, so R004 hard stop plus R005 (135, high) |
 
 ## OTP
 
@@ -73,6 +75,8 @@ Format: `AAAAA9999A`. The 4th letter must fit the entity: **P** for individual a
 | `DEMPK0120S` | SONA KASHTI | PAN is valid |
 | `DEMFQ0121T` | QUIET THUNDER STUDIOS LLP | PAN is valid |
 | `DEMPG0121U` | UMA GARAJ | PAN is valid |
+| `DEMPS0122V` | RAJU SIKKAWALA | PAN is valid |
+| `DEMPB0123W` | BUNTY BALLEBAAZ | PAN is valid |
 | `DEMPX9999X` | INACTIVE TEST PERSON | **PAN is inactive** |
 
 ## Aadhaar
@@ -97,6 +101,8 @@ Format: 12 digits. Only numbers starting with `0000` are accepted, so a real num
 | `0000 1111 0119` | Pari Lakeer | Verified with the OTP |
 | `0000 1111 0120` | Ravi Kagaz | Verified with the OTP |
 | `0000 1111 0121` | Uma Garaj | Verified with the OTP |
+| `0000 1111 0122` | Raju Sikkawala | Verified with the OTP |
+| `0000 1111 0123` | Bunty Ballebaaz | Verified with the OTP |
 | `0000 9999 9999` | none | **Fails**: Aadhaar verification failed for this number |
 
 ## GSTIN
@@ -110,6 +116,7 @@ Format: 15 characters. Characters 3 to 12 must equal the PAN (a mismatch gives a
 | `99DEMCM0111A1Z1` | MOONBEAM KITES PRIVATE LIMITED | MOONBEAM KITES | Active | 2018-08-20 |
 | `99DEMPA0117M1Z7` | NANDU AAMRAS | MIRACLE MANGO WELLNESS | Active | 2026-06-01 |
 | `99DEMFQ0121T1Z1` | QUIET THUNDER STUDIOS LLP | QUIET THUNDER | Active | 2022-11-15 |
+| `99DEMPS0122V1Z2` | RAJU SIKKAWALA | SIKKA SWAP | Active | 2025-09-01 |
 | `99DEMPX9999X1Z9` | INACTIVE TEST PERSON | CANCELLED TEST TRADERS | **Cancelled** | 2019-01-01 |
 
 ## Udyam
@@ -120,6 +127,7 @@ Format: `UDYAM-XX-00-0000000`.
 |---|---|---|---|
 | `UDYAM-XX-00-0000112` | GIGGLE PICKLE FOODS | Micro | 2023-02-14 |
 | `UDYAM-XX-00-0000118` | ZIPPY ZEBRA GADGETS | Micro | 2026-08-05 |
+| `UDYAM-XX-00-0000123` | FANTASY FIELDERS | Micro | 2024-03-10 |
 
 ## CIN (company registry)
 
@@ -168,6 +176,8 @@ The name-match percentage compares the name at the bank with the legal name on t
 | `000000010118` | `DEMO0000118` | OMI DHAARI | Penny drop succeeds |
 | `000000010119` | `DEMO0000119` | PARI LAKEER | Penny drop succeeds |
 | `000000010121` | `DEMO0000121` | QUIET THUNDER STUDIOS LLP | Penny drop succeeds |
+| `000000010122` | `DEMO0000122` | RAJU SIKKAWALA | Penny drop succeeds |
+| `000000010123` | `DEMO0000123` | BUNTY BALLEBAAZ | Penny drop succeeds |
 | `000000099999` | `DEMO0000999` | none | **Fails**: account closed or invalid |
 
 ## Demo websites
@@ -182,6 +192,7 @@ Type one of these in the website field and the app reads the bundled pages. Any 
 | `https://doodle-den.demo` | Missing policy pages: no terms, privacy or refund page. |
 | `https://everything-bazaar.demo` | Mixed catalogue: 8 unrelated product categories. |
 | `https://miracle-mango.demo` | Restricted wording: matches "miracle cure" from the keyword list. |
+| `https://sikka-swap.demo` | Crypto exchange behind a "software tools" brand: matches "crypto" and "bitcoin". |
 | `https://zippy-zebra.demo` | Look-alike pair, 1 of 2. |
 | `https://speedy-stripe.demo` | Look-alike pair, 2 of 2. Same text as Zippy Zebra, same phone number, no postal address. |
 
@@ -193,6 +204,7 @@ Type one of these in the website field and the app reads the bundled pages. Any 
 | `DEMPX9999X` | PAN | PAN is inactive |
 | `99DEMPX9999X1Z9` | GSTIN | GSTIN is cancelled |
 | `000000099999` with `DEMO0000999` | Bank | Penny drop fails |
-| `U00000XX2009PTC000116` | CIN | Company is struck off (`registry_status` = struck_off) |
+| `U00000XX2009PTC000116` | CIN | Company is struck off: R003 hard stop |
+| Category 7995, 6051, 5921, 5993 or 7273 | Business category or MCC | Prohibited line of business: R004 hard stop |
 | `DEMPW0115H` on an LLP | PAN | 4th letter is P, should be F; the name on it is a person's, so R002 fires |
 | `000000010112` with `FAKE0000112` | Bank | Name at bank is BUBBLY SODA TRADERS (name mismatch) |

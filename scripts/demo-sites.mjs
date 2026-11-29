@@ -146,6 +146,24 @@ export const SITES = [
     contact: { email: 'omi@zippy-zebra.demo', phone: '90000 00188', address: 'Shop 14, Dhaari Complex, Patti Road, Demopur 000118' },
   },
   {
+    // Declares "software subscriptions" on the application, but the site is a crypto exchange.
+    // Hits the restricted keywords "crypto" and "bitcoin" (rule R005). Once the agent sets
+    // MCC 6051, rule R004 makes it a hard stop.
+    slug: 'sikka-swap', name: 'Sikka Swap', colour: '#b45309',
+    tagline: 'Swap rupees for crypto in under a minute.',
+    about: 'Sikka Swap lets you buy and sell bitcoin and other crypto coins with UPI. Low fees, instant settlement to your Sikka wallet.',
+    productsLabel: 'Markets',
+    categories: [
+      { name: 'Buy crypto', items: [
+        ['Bitcoin (BTC), starter pack', 5000, 'Buy a slice of bitcoin with UPI. Lands in your Sikka wallet instantly.'],
+        ['Mixed coin basket', 2500, 'Five popular crypto coins in one purchase.'],
+      ] },
+      { name: 'Software tools', items: [['Price alert app, yearly', 999, 'Get a message when bitcoin moves more than 5%.']] },
+    ],
+    pages: ['terms', 'privacy', 'refund', 'contact'],
+    contact: { email: 'raju@sikka-swap.demo', phone: '90000 00122', address: 'Office 3, Taksal Bhavan, Mint Street, Demopur 000122' },
+  },
+  {
     // Near-identical to zippy-zebra, under a different name, with the same phone number.
     slug: 'speedy-stripe', name: 'Speedy Stripe Gizmos', colour: '#be123c',
     tagline: 'Handy gadgets for your phone, delivered fast.',

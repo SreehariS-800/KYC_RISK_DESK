@@ -1,5 +1,5 @@
 # rules.yaml: KYC desk demo (synthetic data only)
-# Status: draft v0.1. Identity consistency, rule 1 done (2 tiers).
+# Status: draft v0.2. Identity consistency (2 tiers), hard stops, website wording.
 #
 # Rule-set principles agreed so far:
 #   - Hard stops are for verified facts with no innocent explanation
@@ -87,11 +87,77 @@ rules:
     flag: "Name on PAN does not match the declared name"
     suggested_action: "Do not activate until the PAN holder's identity is confirmed"
 
+  # HARD STOPS
+  # Hard stops block activation outright. Each one rests on a verified fact,
+  # not on a keyword or a guess. They also carry 100 points, so the case shows
+  # as high risk in the queue and on the dashboard, not just on its Activation tab.
+
+  # A struck-off company or LLP no longer exists as a business.
+  # Companies Act 2013: section 248 (Registrar strikes the name off the register)
+  # and section 250 (from that date the company ceases to operate as a company
+  # and its certificate of incorporation is deemed cancelled). LLPs can be struck
+  # off as defunct under the LLP Act 2008 in the same way.
+  - id: R003
+    name: Company or LLP struck off
+    category: identity
+    enabled: true
+    when:
+      all:
+        - { signal: registry_status, op: "==", value: struck_off }
+    points: 100
+    hard_stop: true
+    flag: "The registry shows this company or LLP as struck off"
+    suggested_action: "Reject the application. A struck-off entity cannot enter into a merchant agreement"
+
+  # Prohibited line of business. The fact is the business category: either the
+  # merchant declared it, or the agent set it after review (Business tab).
+  # Categories marked "restricted" in src/config/mcc.json are not onboarded:
+  #   - Real-money gaming and betting (7995): prohibited BY LAW. The Promotion and
+  #     Regulation of Online Gaming Act 2025 bans online money games (section 5)
+  #     and bars banks and payment systems from processing their payments (section 7).
+  #   - Crypto purchase and exchange (6051, quasi-cash): NOT illegal in India.
+  #     Exchanges must register with FIU-IND under the PMLA. Refusing them is
+  #     POLICY: aggregators' public prohibited lists exclude crypto exchanges, and
+  #     card-network rules treat crypto purchases as quasi-cash under 6051.
+  #   - Alcohol (5921), tobacco (5993), dating and escort services (7273): policy,
+  #     in line with public aggregator prohibited lists.
+  - id: R004
+    name: Prohibited line of business
+    category: business
+    enabled: true
+    when:
+      all:
+        - { signal: mcc_risk_tier, op: "==", value: restricted }
+    points: 100
+    hard_stop: true
+    flag: "The business category is on the prohibited list"
+    suggested_action: "Reject the application. Check the category is right first: if the merchant was misclassified, correct the MCC instead"
+
+  # WEBSITE CONTENT
+
+  # Restricted wording on the website is a lead, not a fact ("alcohol" also
+  # matches hand sanitiser, "replica" matches model kits). So it earns points
+  # that force a review, not a hard stop. The reviewer confirms by reading the
+  # pages. If the business really is prohibited (for example the site sells
+  # crypto), the reviewer sets that MCC on the Business tab, and R004 then
+  # stops the case.
+  - id: R005
+    name: Restricted wording on website
+    category: website
+    enabled: true
+    when:
+      all:
+        - { signal: restricted_keyword_hits, op: ">", value: 0 }
+    points: 35
+    hard_stop: false
+    flag: "The website uses wording from the restricted keyword list"
+    suggested_action: "Read the pages listed under Website checks. If the business is prohibited, set its MCC (for crypto, 6051) and R004 will stop the case"
+
 # NEXT (not yet written, coach session continues)
 #   - GSTIN provided / active / PAN match
 #   - pan_type_matches_entity
-#   - registry_status = struck_off  -> hard stop (agreed in principle;
-#     Companies Act source still to be confirmed)
+#   - registry_status = struck_off  -> hard stop: DONE as R003
+#     (Companies Act 2013 sections 248 and 250)
 #   - signatory_in_registry
 #   Then: bank account, website and policies, business model and MCC,
 #   linked merchants, volume plausibility, hard stops.

@@ -17,7 +17,7 @@ A working model of the merchant onboarding (KYC) desk a payment aggregator in In
 |---|---|---|
 | ![Evidence for a PAN that does not fit the entity](docs/screenshots/evidence.jpg) | ![Risk tab with a fired rule](docs/screenshots/risk-tab.jpg) | ![Approved screen with active products](docs/screenshots/approved.jpg) |
 
-**Status:** the onboarding flow is complete. The risk rule set is a draft being written rule by rule (identity consistency first); see the notes at the bottom of [`rules.yaml`](src/config/rules.yaml) for what comes next.
+**Status:** the onboarding flow is complete. The risk rule set is a working draft with five rules so far: two PAN-name checks, two hard stops (a struck-off company or LLP, and a prohibited line of business such as crypto or real-money gaming) and a review flag for restricted wording on the website. See [`rules.yaml`](src/config/rules.yaml) for the reasoning and sources behind each rule and what comes next.
 
 **Everything is synthetic.** No real people, businesses, PAN, Aadhaar, GSTIN, bank accounts or websites, and no real payment company's names, tools or processes. Built from public information only.
 
